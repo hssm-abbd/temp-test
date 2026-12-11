@@ -4,33 +4,100 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>MAHMOUDI TAHA FF - حساسيات فري فاير</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
         <style>
         * {
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button,
+        .weapon-card,
+        .emote-card,
+        .collab-icon-tile {
+            touch-action: manipulation;
         }
         html {
             overflow-x: clip;
+            scrollbar-color: #ff9800 #0b0e14;
+            scrollbar-width: thin;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0e14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ffb300, #e65100);
+            border-radius: 9999px;
         }
         body {
             overflow-x: clip;
             max-width: 100%;
-            background-color: #07090e;
+            background-color: #05070c;
             background-image:
-                radial-gradient(circle at 50% 18%, rgba(255, 115, 0, 0.24) 0%, transparent 48%),
-                radial-gradient(circle at 50% 100%, rgba(255, 60, 0, 0.16) 0%, transparent 45%),
-                linear-gradient(rgba(255, 179, 0, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 179, 0, 0.04) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+                radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255, 120, 0, 0.28) 0%, transparent 62%),
+                radial-gradient(ellipse 65% 45% at 85% 95%, rgba(239, 68, 68, 0.16) 0%, transparent 58%),
+                radial-gradient(ellipse 60% 45% at 15% 85%, rgba(255, 179, 0, 0.11) 0%, transparent 55%),
+                linear-gradient(rgba(255, 179, 0, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 179, 0, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            background-attachment: fixed;
             color: #f8fafc;
             margin: 0;
-            padding: 28px 14px 42px;
+            padding: 30px 14px 48px;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            font-family: Tahoma, Arial, sans-serif;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Lobby Frame */
+        .hero-shell {
+            z-index: 1;
+            width: min(1160px, 96%);
+            background: linear-gradient(170deg, rgba(18, 25, 42, 0.9) 0%, rgba(8, 12, 22, 0.95) 100%);
+            backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 179, 0, 0.36);
+            border-radius: 26px;
+            box-shadow:
+                0 28px 70px rgba(0, 0, 0, 0.78),
+                0 0 55px rgba(255, 115, 0, 0.16),
+                inset 0 1px 0 rgba(255, 236, 179, 0.25);
+            padding: 32px 24px 36px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .hero-shell::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffe082, #ff6f00, #ffe082, transparent);
+            box-shadow: 0 0 18px rgba(255, 179, 0, 0.75);
+            pointer-events: none;
+        }
+        .hero-shell::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 111, 0, 0.65), transparent);
+            pointer-events: none;
         }
 
         /* Top Free Fire Player ID HUD Banner */
@@ -39,62 +106,66 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
             margin-bottom: 24px;
-            padding: 10px 24px;
-            background: linear-gradient(90deg, rgba(20, 26, 38, 0.95), rgba(38, 22, 8, 0.95), rgba(20, 26, 38, 0.95));
-            border: 1.5px solid #ff9800;
-            box-shadow: 0 0 22px rgba(255, 145, 0, 0.35), inset 0 0 12px rgba(255, 179, 0, 0.12);
-            clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
-            font-size: 19px;
+            padding: 8px 14px 8px 18px;
+            background: linear-gradient(135deg, rgba(24, 32, 52, 0.92), rgba(44, 24, 10, 0.88));
+            border: 1.5px solid rgba(255, 179, 0, 0.6);
+            border-radius: 9999px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 24px rgba(255, 145, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            font-size: 18px;
             color: #fde68a;
         }
         .id-chip {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            padding: 4px 10px;
-            border-radius: 4px;
-            transition: background 0.2s ease;
+            gap: 9px;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 179, 0, 0.24);
         }
-        .id-chip:hover {
-            background: rgba(255, 179, 0, 0.14);
+        .copy-id-btn,
+        .like-text {
+            background: linear-gradient(135deg, #fff176 0%, #ffb300 45%, #ff6f00 100%);
+            color: #120b02;
+            padding: 6px 18px;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            font-weight: 900;
+            font-size: 15px;
+            border: 1.5px solid #ffe082;
+            border-radius: 9999px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(255, 111, 0, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+            transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+        }
+        .copy-id-btn:hover,
+        .like-text:hover {
+            transform: translateY(-1px) scale(1.04);
+            filter: brightness(1.08);
+            box-shadow: 0 6px 22px rgba(255, 179, 0, 0.72);
+        }
+        .copy-id-btn.copied {
+            background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+            color: #ffffff;
+            border-color: #86efac;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.65);
         }
         .id-tag {
-            background: #ff9800;
+            background: linear-gradient(135deg, #ffd54f, #ff6f00);
             color: #090c12;
-            font-weight: bold;
-            font-size: 13px;
-            padding: 2px 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 11px;
+            padding: 3px 9px;
             letter-spacing: 1px;
-            clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+            border-radius: 9999px;
         }
         .id-banner strong {
             color: #ffffff;
-            letter-spacing: 1.5px;
-            font-family: 'Courier New', monospace;
-            font-size: 21px;
-        }
-        .copy-hint {
-            font-size: 12px;
-            color: #94a3b8;
-        }
-        .like-text {
-            background: linear-gradient(135deg, #ffe082 0%, #ff9800 55%, #ff3d00 100%);
-            color: #0b0e14;
-            padding: 5px 18px;
-            font-weight: bold;
+            letter-spacing: 1.8px;
+            font-family: 'Orbitron', 'Courier New', monospace;
             font-size: 18px;
-            border: none;
-            cursor: pointer;
-            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-            box-shadow: 0 0 14px rgba(255, 111, 0, 0.5);
-            transition: transform 0.15s ease, filter 0.15s ease;
-        }
-        .like-text:hover {
-            transform: scale(1.05);
-            filter: brightness(1.08);
         }
 
         /* Hero Emblem & Title */
@@ -103,65 +174,94 @@
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            padding: 10px;
+            padding: 18px;
+            margin-bottom: 4px;
         }
         .hero-logo-wrap::before {
             content: "";
             position: absolute;
-            width: 220px;
-            height: 220px;
+            width: 245px;
+            height: 245px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 145, 0, 0.36) 0%, rgba(255, 61, 0, 0.1) 55%, transparent 75%);
+            background: radial-gradient(circle, rgba(255, 152, 0, 0.45) 0%, rgba(255, 61, 0, 0.16) 52%, transparent 74%);
+            animation: hudPulse 3.6s ease-in-out infinite;
             z-index: 0;
+        }
+        .hero-logo-wrap::after {
+            content: "";
+            position: absolute;
+            width: 256px;
+            height: 256px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(255, 213, 79, 0.42);
+            box-shadow: 0 0 26px rgba(255, 152, 0, 0.2), inset 0 0 26px rgba(255, 152, 0, 0.12);
+            animation: hudSpin 22s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes hudSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes hudPulse {
+            0%, 100% { transform: scale(1); opacity: 0.88; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+        .hero-logo-wrap img {
+            animation: logoFloat 4.2s ease-in-out infinite;
+        }
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
         }
         img {
             position: relative;
             z-index: 1;
             max-width: 65%;
-            width: 260px;
+            width: 250px;
             height: auto;
-            filter: drop-shadow(0 6px 20px rgba(255, 120, 0, 0.5));
+            filter: drop-shadow(0 10px 26px rgba(255, 120, 0, 0.55));
         }
         h1 {
-            font-size: 52px;
-            font-family: Impact, 'Arial Black', Verdana, sans-serif;
-            letter-spacing: 3px;
-            margin: 12px 0 6px;
-            background: linear-gradient(180deg, #fff8e1 0%, #ffd54f 38%, #ff9800 72%, #ff5722 100%);
+            font-size: clamp(32px, 5vw, 56px);
+            font-family: 'Orbitron', Impact, 'Arial Black', sans-serif;
+            letter-spacing: 3.5px;
+            margin: 8px 0 6px;
+            background: linear-gradient(180deg, #ffffff 0%, #fff3c4 28%, #ffb300 66%, #ff5722 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 14px rgba(255, 111, 0, 0.55));
+            filter: drop-shadow(0 6px 20px rgba(255, 111, 0, 0.58));
         }
         .ff-divider {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
-            width: min(420px, 85%);
+            width: min(440px, 85%);
             margin: 4px auto 12px;
         }
         .ff-divider span {
             flex: 1;
             height: 2px;
-            background: linear-gradient(90deg, transparent, #ff9800, transparent);
+            background: linear-gradient(90deg, transparent, #ffb300, transparent);
         }
         .ff-divider i {
             font-style: normal;
-            color: #ffd54f;
+            color: #ffe082;
             font-size: 14px;
-            text-shadow: 0 0 8px #ff9800;
+            text-shadow: 0 0 10px #ff9800;
         }
         .subtitle {
             margin: 0 0 26px;
-            font-size: 16px;
-            letter-spacing: 1px;
-            color: #ffd54f;
-            background: linear-gradient(90deg, rgba(255, 87, 34, 0.16), rgba(255, 179, 0, 0.22), rgba(255, 87, 34, 0.16));
-            border-top: 1px solid rgba(255, 179, 0, 0.55);
-            border-bottom: 1px solid rgba(255, 179, 0, 0.55);
+            font-size: 15px;
+            letter-spacing: 0.6px;
+            color: #ffe082;
+            background: linear-gradient(90deg, rgba(255, 111, 0, 0.14), rgba(255, 179, 0, 0.24), rgba(255, 111, 0, 0.14));
+            border: 1px solid rgba(255, 179, 0, 0.45);
+            border-radius: 9999px;
             padding: 7px 26px;
-            font-weight: bold;
-            clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
         }
 
         /* Main Rounded Action Buttons */
@@ -170,60 +270,117 @@
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 18px;
+            gap: 14px;
+            width: min(980px, 100%);
         }
         .ff-main-btn {
-            font-size: 38px;
-            font-weight: bold;
-            color: #120b02;
-            background: linear-gradient(180deg, #fff176 0%, #ffb300 45%, #ff6f00 85%, #e65100 100%);
-            border: 3px solid #ffe082;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            font-size: clamp(18px, 1.8vw, 22px);
+            font-weight: 900;
+            min-height: 54px;
+            color: #160c02;
+            background: linear-gradient(180deg, #fff59d 0%, #ffca28 38%, #ff8f00 84%, #e65100 100%);
+            border: 2px solid #ffe082;
             border-radius: 9999px;
-            padding: 14px 46px;
+            padding: 11px 28px;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             box-shadow:
-                0 0 26px rgba(255, 152, 0, 0.65),
-                0 6px 0 #9a3412,
-                inset 0 2px 6px rgba(255, 255, 255, 0.7);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
+                0 8px 24px rgba(255, 138, 0, 0.38),
+                0 5px 0 #8a2c0a,
+                inset 0 2px 5px rgba(255, 255, 255, 0.78);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+        }
+        .ff-main-btn::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.62), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.55s ease;
+            pointer-events: none;
+        }
+        .ff-main-btn:hover::after {
+            left: 130%;
         }
         .ff-main-btn:hover {
-            transform: translateY(-2px) scale(1.03);
+            transform: translateY(-3px) scale(1.03);
             box-shadow:
-                0 0 38px rgba(255, 193, 7, 0.9),
-                0 8px 0 #9a3412,
-                inset 0 2px 8px rgba(255, 255, 255, 0.85);
+                0 12px 34px rgba(255, 193, 7, 0.68),
+                0 7px 0 #8a2c0a,
+                inset 0 2px 8px rgba(255, 255, 255, 0.88);
         }
         .ff-main-btn:active {
             transform: translateY(3px) scale(0.98);
             box-shadow:
-                0 0 20px rgba(255, 152, 0, 0.6),
-                0 2px 0 #9a3412;
+                0 4px 16px rgba(255, 152, 0, 0.55),
+                0 2px 0 #8a2c0a;
+        }
+        .ff-main-btn.active {
+            background: linear-gradient(180deg, #ffffff 0%, #fff176 32%, #ff9800 100%);
+            border-color: #ffffff;
+            box-shadow:
+                0 0 38px rgba(255, 213, 79, 0.9),
+                0 0 0 3px rgba(255, 224, 130, 0.52),
+                0 5px 0 #8a2c0a;
         }
 
         /* Free Fire Lobby Settings Panels */
         .ff-panel {
             display: none;
-            margin-top: 32px;
+            z-index: 1;
+            margin-top: 28px;
             width: min(1240px, 96%);
-            background: rgba(13, 18, 29, 0.95);
-            border: 2px solid #ff9800;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), 0 0 28px rgba(255, 145, 0, 0.25);
-            padding: 18px;
+            background: linear-gradient(175deg, rgba(14, 20, 34, 0.94) 0%, rgba(8, 12, 21, 0.96) 100%);
+            backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 179, 0, 0.52);
+            border-radius: 22px;
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.82),
+                0 0 36px rgba(255, 145, 0, 0.2),
+                inset 0 1px 0 rgba(255, 236, 179, 0.16);
+            padding: 24px;
             position: relative;
+            overflow: hidden;
+        }
+        .ff-panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 8%;
+            right: 8%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd54f, #ff6f00, #ffd54f, transparent);
+            pointer-events: none;
+        }
+        .ff-panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            box-shadow: inset 0 0 40px rgba(255, 152, 0, 0.05);
+            pointer-events: none;
         }
         .ff-panel.visible {
             display: block;
-            animation: ffReveal 0.28s ease-out;
+            animation: ffReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
         @keyframes ffReveal {
             from {
                 opacity: 0;
-                transform: translateY(12px);
+                transform: translateY(14px) scale(0.99);
             }
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0) scale(1);
             }
         }
         .panel-header {
@@ -231,26 +388,33 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 14px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid rgba(255, 152, 0, 0.4);
+            gap: 14px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1.5px solid rgba(255, 179, 0, 0.28);
         }
         .panel-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #ffd54f;
-            letter-spacing: 0.5px;
+            font-size: 21px;
+            font-weight: 900;
+            color: #ffe082;
+            letter-spacing: 0.4px;
+            text-shadow: 0 2px 12px rgba(255, 152, 0, 0.35);
         }
         .search-input {
-            background: #090d16;
+            background: rgba(7, 10, 18, 0.9);
             color: #f8fafc;
-            border: 1.5px solid #ff9800;
-            padding: 8px 14px;
-            font-size: 15px;
-            width: min(260px, 100%);
+            border: 1.5px solid rgba(255, 179, 0, 0.52);
+            border-radius: 9999px;
+            padding: 9px 18px;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            font-size: 14.5px;
+            width: min(290px, 100%);
             outline: none;
-            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .search-input:focus {
+            border-color: #ffd54f;
+            box-shadow: 0 0 0 3px rgba(255, 179, 0, 0.2), 0 0 18px rgba(255, 152, 0, 0.25);
         }
         .search-input::placeholder {
             color: #94a3b8;
@@ -258,38 +422,75 @@
         .table-scroll {
             width: 100%;
             overflow-x: visible;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 179, 0, 0.22);
+            overflow-y: hidden;
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            background-color: #101624;
+            background-color: rgba(13, 19, 32, 0.92);
             direction: rtl;
         }
         th, td {
-            padding: 11px 10px;
-            border: 1px solid #232f46;
-            font-size: 16px;
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+            border-left: 1px solid rgba(51, 65, 85, 0.35);
+            font-size: 15.5px;
             text-align: center;
         }
         th {
-            background: linear-gradient(180deg, #ffb300 0%, #ef6c00 100%);
-            color: #0b0e14;
-            font-weight: bold;
+            background: linear-gradient(180deg, #ffca28 0%, #ef6c00 100%);
+            color: #090c12;
+            font-weight: 900;
             font-size: 15px;
+            border-color: rgba(255, 224, 130, 0.35);
         }
         td {
             color: #e2e8f0;
         }
         tbody td:first-child {
-            color: #ffd54f;
+            color: #ffe082;
             font-weight: bold;
             text-align: right;
         }
         tr:nth-child(even) td {
-            background-color: #151d2e;
+            background-color: rgba(22, 30, 48, 0.55);
+        }
+        tbody tr {
+            cursor: pointer;
+            transition: background-color 0.15s ease;
         }
         tbody tr:hover td {
-            background-color: rgba(255, 152, 0, 0.18);
+            background-color: rgba(255, 152, 0, 0.16);
+        }
+        .sens-cell-val {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .sens-bar {
+            width: 38px;
+            height: 4px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+        .sens-bar > i {
+            display: block;
+            height: 100%;
+            border-radius: 9999px;
+        }
+        .sens-copy-hint {
+            display: inline-block;
+            margin-right: 6px;
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: normal;
+        }
+        tbody tr:hover .sens-copy-hint {
+            color: #ffd54f;
         }
         .stat-max {
             color: #ffab00;
@@ -300,13 +501,14 @@
             display: inline-block;
             background: rgba(255, 152, 0, 0.14);
             border: 1px solid rgba(255, 179, 0, 0.45);
+            border-radius: 9999px;
             color: #fde68a;
-            padding: 2px 10px;
-            font-size: 14px;
-            clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+            padding: 3px 12px;
+            font-size: 13.5px;
+            font-weight: bold;
         }
         .note {
-            margin: 14px 0 2px;
+            margin: 16px 0 2px;
             font-size: 14px;
             color: #cbd5e1;
             font-weight: bold;
@@ -321,10 +523,10 @@
             text-align: right;
         }
         .combo-card {
-            background: linear-gradient(135deg, rgba(255, 152, 0, 0.12), rgba(15, 23, 42, 0.9));
-            border: 1px solid rgba(255, 179, 0, 0.45);
-            padding: 12px 14px;
-            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+            background: linear-gradient(145deg, rgba(255, 152, 0, 0.12), rgba(15, 23, 42, 0.92));
+            border: 1px solid rgba(255, 179, 0, 0.42);
+            border-radius: 14px;
+            padding: 13px 16px;
         }
         .combo-card h3 {
             margin: 0 0 6px;
@@ -335,38 +537,44 @@
             margin: 0;
             font-size: 14px;
             color: #e2e8f0;
-            line-height: 1.5;
+            line-height: 1.55;
         }
         .filter-tabs {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 14px;
+            gap: 9px;
+            margin-bottom: 16px;
             justify-content: flex-start;
         }
         .filter-tab {
-            background: #0b101b;
+            background: rgba(15, 22, 38, 0.9);
             color: #cbd5e1;
-            border: 1px solid rgba(255, 152, 0, 0.45);
-            padding: 7px 14px;
+            border: 1px solid rgba(255, 179, 0, 0.36);
+            border-radius: 9999px;
+            padding: 8px 18px;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
             font-size: 14px;
             font-weight: bold;
             cursor: pointer;
-            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-            transition: background 0.15s ease, color 0.15s ease;
+            transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
         }
-        .filter-tab.active,
         .filter-tab:hover {
-            background: linear-gradient(180deg, #ffb300, #ef6c00);
+            transform: translateY(-1px);
+            border-color: #ffd54f;
+            color: #ffe082;
+        }
+        .filter-tab.active {
+            background: linear-gradient(135deg, #ffe082 0%, #ffb300 50%, #ff6f00 100%);
             color: #0b0e14;
-            border-color: #ffe082;
+            border-color: #fff3c4;
+            box-shadow: 0 4px 14px rgba(255, 152, 0, 0.45);
         }
         .type-badge {
             display: inline-block;
             padding: 2px 10px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: bold;
-            border-radius: 4px;
+            border-radius: 9999px;
         }
         .type-active {
             background: rgba(239, 68, 68, 0.22);
@@ -381,9 +589,10 @@
         /* Standing Character Showcase Carousel */
         .char-carousel {
             position: relative;
-            background: radial-gradient(circle at 50% 45%, rgba(255, 136, 0, 0.14) 0%, rgba(10, 15, 26, 0.92) 70%);
-            border: 1.5px solid rgba(255, 152, 0, 0.5);
-            padding: 16px 18px 18px;
+            background: radial-gradient(circle at 50% 45%, rgba(255, 136, 0, 0.16) 0%, rgba(10, 15, 26, 0.94) 72%);
+            border: 1.5px solid rgba(255, 179, 0, 0.42);
+            border-radius: 18px;
+            padding: 18px 20px 20px;
             margin-bottom: 16px;
             touch-action: pan-y;
             user-select: none;
@@ -482,9 +691,10 @@
         }
         .char-info-panel {
             text-align: right;
-            background: rgba(15, 23, 42, 0.78);
-            border: 1.5px solid rgba(255, 179, 0, 0.4);
+            background: rgba(15, 23, 42, 0.84);
+            border: 1.5px solid rgba(255, 179, 0, 0.36);
             border-right: 4px solid #ff9800;
+            border-radius: 16px;
             padding: 20px 22px;
             box-shadow: inset 0 0 24px rgba(255, 152, 0, 0.08);
         }
@@ -495,13 +705,13 @@
             margin-bottom: 10px;
         }
         .cat-pill {
-            background: rgba(255, 152, 0, 0.16);
+            background: rgba(255, 152, 0, 0.15);
             color: #ffd54f;
-            border: 1px solid rgba(255, 179, 0, 0.45);
+            border: 1px solid rgba(255, 179, 0, 0.4);
+            border-radius: 9999px;
             padding: 3px 12px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: bold;
-            clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
         }
         .char-name {
             margin: 0 0 10px;
@@ -530,6 +740,37 @@
             font-size: 15px;
             color: #cbd5e1;
         }
+        .carousel-progress {
+            margin-top: 12px;
+            height: 4px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        .carousel-progress-bar {
+            height: 100%;
+            width: 10%;
+            background: linear-gradient(90deg, #ff6f00, #ffd54f);
+            box-shadow: 0 0 10px rgba(255, 179, 0, 0.7);
+            transition: width 0.25s ease;
+        }
+        .combo-jump {
+            background: rgba(255, 179, 0, 0.15);
+            color: #ffd54f;
+            border: 1px solid rgba(255, 179, 0, 0.45);
+            border-radius: 6px;
+            padding: 1px 7px;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .combo-jump:hover {
+            background: #ffb300;
+            color: #090c12;
+        }
         .empty-state {
             padding: 32px 16px;
             color: #fde68a;
@@ -537,24 +778,571 @@
             font-weight: bold;
         }
 
+        /* Weapons Armory Grid */
+        .weapons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .weapon-card {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: right;
+            background: linear-gradient(165deg, rgba(22, 30, 48, 0.95), rgba(10, 14, 24, 0.97));
+            border: 1.5px solid rgba(255, 152, 0, 0.42);
+            border-radius: 16px;
+            padding: 14px 16px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .weapon-card:hover {
+            transform: translateY(-4px);
+            border-color: #ffd54f;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.68), 0 0 22px rgba(255, 152, 0, 0.3);
+        }
+        .weapon-img-box {
+            height: 122px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            background: radial-gradient(circle, rgba(255, 152, 0, 0.2) 0%, rgba(7, 9, 14, 0.72) 75%);
+            border: 1px solid rgba(255, 179, 0, 0.28);
+            border-radius: 12px;
+            padding: 10px;
+        }
+        .weapon-img-box img {
+            max-height: 98px;
+            max-width: 100%;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75));
+        }
+        .weapon-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .weapon-name {
+            margin: 0 0 8px;
+            font-size: 21px;
+            font-weight: bold;
+            color: #ffd54f;
+        }
+        .weapon-desc {
+            margin: 0 0 12px;
+            font-size: 14px;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+        .evo-card {
+            border-color: var(--evo-accent, #ffb300);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 16px color-mix(in srgb, var(--evo-accent, #ffb300) 28%, transparent);
+        }
+        .evo-card:hover {
+            border-color: #ffffff;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72), 0 0 26px color-mix(in srgb, var(--evo-accent, #ffb300) 55%, transparent);
+        }
+        .evo-card .weapon-img-box {
+            background: radial-gradient(circle, color-mix(in srgb, var(--evo-accent, #ffb300) 28%, transparent) 0%, rgba(7, 9, 14, 0.75) 75%);
+            border-color: color-mix(in srgb, var(--evo-accent, #ffb300) 45%, transparent);
+        }
+        .evo-lvl-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--evo-accent, #ffb300), #ff6f00);
+            color: #090c12;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 9999px;
+            padding: 3px 11px;
+        }
+        .evo-stats {
+            margin: 0 0 10px;
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--evo-accent, #ffd54f);
+        }
+
+        /* Emotes Grid */
+        .emotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 14px;
+        }
+        .emote-card {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(165deg, rgba(20, 27, 45, 0.95), rgba(10, 14, 24, 0.97));
+            border: 1.5px solid color-mix(in srgb, var(--evo-accent, #ff9800) 75%, transparent);
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48), 0 0 14px color-mix(in srgb, var(--evo-accent, #ff9800) 20%, transparent);
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+        .emote-card:hover {
+            transform: translateY(-4px);
+            border-color: #ffffff;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.68), 0 0 22px color-mix(in srgb, var(--evo-accent, #ff9800) 50%, transparent);
+        }
+        .emote-img-box {
+            width: 100%;
+            height: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            background: radial-gradient(circle, color-mix(in srgb, var(--evo-accent, #ff9800) 26%, transparent) 0%, rgba(7, 9, 14, 0.75) 75%);
+            border: 1px solid color-mix(in srgb, var(--evo-accent, #ff9800) 36%, transparent);
+            border-radius: 12px;
+            padding: 8px;
+        }
+        .emote-img-box img {
+            max-height: 94px;
+            max-width: 100%;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.75));
+        }
+        .emote-name {
+            margin: 8px 0 6px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #f8fafc;
+            line-height: 1.35;
+        }
+        .emote-id {
+            font-size: 12px;
+            color: #94a3b8;
+            font-family: 'Courier New', monospace;
+        }
+        .load-more-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .load-more-btn {
+            background: linear-gradient(135deg, #ffe082, #ff9800, #ff6f00);
+            color: #0b0e14;
+            border: 1.5px solid #ffe082;
+            border-radius: 9999px;
+            padding: 9px 24px;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .load-more-btn:hover {
+            transform: scale(1.03);
+            filter: brightness(1.08);
+        }
+
+        /* Collaborations Two-Level Showcase */
+        .collab-icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 16px;
+        }
+        .collab-icon-tile {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            background: linear-gradient(165deg, rgba(22, 30, 48, 0.95), rgba(9, 13, 22, 0.97));
+            border: 1.5px solid color-mix(in srgb, var(--evo-accent, #ff9800) 65%, transparent);
+            border-radius: 16px;
+            padding: 18px 14px 14px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48), 0 0 18px color-mix(in srgb, var(--evo-accent, #ff9800) 20%, transparent);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .collab-icon-tile::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--evo-accent, #ff9800), transparent);
+        }
+        .collab-icon-tile:hover {
+            transform: translateY(-4px);
+            border-color: #ffffff;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7), 0 0 26px color-mix(in srgb, var(--evo-accent, #ff9800) 50%, transparent);
+        }
+        .collab-emblem {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0 12px;
+            padding: 12px;
+            background: radial-gradient(circle, color-mix(in srgb, var(--evo-accent, #ff9800) 34%, transparent) 0%, rgba(7, 9, 14, 0.85) 72%);
+            border: 2px solid color-mix(in srgb, var(--evo-accent, #ff9800) 72%, transparent);
+            box-shadow: 0 0 22px color-mix(in srgb, var(--evo-accent, #ff9800) 30%, transparent);
+        }
+        .collab-emblem img {
+            max-width: 82px;
+            max-height: 82px;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85));
+            transition: transform 0.2s ease;
+        }
+        .collab-icon-tile:hover .collab-emblem img {
+            transform: scale(1.08);
+        }
+        .collab-tile-name {
+            margin: 0 0 4px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffd54f;
+            line-height: 1.35;
+        }
+        .collab-tile-sub {
+            margin: 0 0 12px;
+            font-size: 12.5px;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+        .collab-tile-cta {
+            width: 100%;
+            padding: 6px 10px;
+            border-radius: 9999px;
+            background: color-mix(in srgb, var(--evo-accent, #ff9800) 18%, rgba(255, 255, 255, 0.04));
+            border: 1px solid color-mix(in srgb, var(--evo-accent, #ff9800) 55%, transparent);
+            color: #ffe082;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .collab-detail-view {
+            display: none;
+            animation: ffReveal 0.22s ease-out;
+        }
+        .collab-detail-view.open {
+            display: block;
+        }
+        .collab-hero-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(20, 28, 46, 0.96), color-mix(in srgb, var(--evo-accent, #ff9800) 14%, rgba(10, 14, 24, 0.96)));
+            border: 1.5px solid color-mix(in srgb, var(--evo-accent, #ff9800) 65%, transparent);
+            text-align: right;
+        }
+        .collab-hero-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1 1 320px;
+            min-width: 0;
+        }
+        .collab-hero-thumb {
+            width: 76px;
+            height: 76px;
+            flex: 0 0 76px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            background: radial-gradient(circle, color-mix(in srgb, var(--evo-accent, #ff9800) 35%, transparent) 0%, rgba(7, 9, 14, 0.85) 75%);
+            border: 2px solid var(--evo-accent, #ff9800);
+        }
+        .collab-hero-thumb img {
+            max-width: 58px;
+            max-height: 58px;
+            object-fit: contain;
+        }
+        .collab-hero-text h2 {
+            margin: 6px 0 4px;
+            font-size: 22px;
+            color: #ffd54f;
+        }
+        .collab-hero-text p {
+            margin: 0;
+            font-size: 14px;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+        .collab-back-btn {
+            background: linear-gradient(135deg, #ffe082 0%, #ff9800 55%, #ff3d00 100%);
+            color: #090c12;
+            border: 1.5px solid #fff3c4;
+            border-radius: 9999px;
+            padding: 9px 20px;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(255, 111, 0, 0.35);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .collab-back-btn:hover {
+            transform: scale(1.03);
+            filter: brightness(1.06);
+        }
+        @media (max-width: 600px) {
+            .collab-icons-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .collab-icon-tile {
+                padding: 12px 8px;
+            }
+            .collab-emblem {
+                width: 84px;
+                height: 84px;
+            }
+            .collab-emblem img {
+                max-width: 62px;
+                max-height: 62px;
+            }
+            .collab-tile-name {
+                font-size: 15px;
+            }
+        }
+
+        .site-footer {
+            position: relative;
+            z-index: 1;
+            margin-top: 32px;
+            width: min(1160px, 96%);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 15px 22px;
+            background: linear-gradient(135deg, rgba(14, 20, 34, 0.88), rgba(9, 13, 22, 0.92));
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 179, 0, 0.34);
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        .site-footer strong {
+            color: #ffd54f;
+        }
+        .back-top-btn {
+            background: rgba(255, 152, 0, 0.16);
+            color: #ffe082;
+            border: 1px solid rgba(255, 179, 0, 0.5);
+            border-radius: 9999px;
+            padding: 7px 18px;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.16s ease, transform 0.16s ease;
+        }
+        .back-top-btn:hover {
+            background: rgba(255, 152, 0, 0.32);
+            transform: translateY(-1px);
+        }
+        .ff-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: linear-gradient(135deg, rgba(16, 22, 36, 0.96), rgba(40, 22, 8, 0.96));
+            color: #ffe082;
+            border: 1.5px solid #ffb300;
+            border-radius: 9999px;
+            padding: 10px 26px;
+            font-size: 15px;
+            font-weight: bold;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.78), 0 0 24px rgba(255, 152, 0, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 9999;
+        }
+        .ff-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Spotlight Item Modal */
+        .ff-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 6, 12, 0.85);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 9990;
+        }
+        .ff-modal-backdrop.open {
+            display: flex;
+            animation: ffReveal 0.2s ease-out;
+        }
+        .ff-modal-card {
+            width: min(460px, 100%);
+            background: linear-gradient(170deg, rgba(20, 28, 46, 0.98) 0%, rgba(10, 14, 24, 0.98) 100%);
+            border: 2px solid color-mix(in srgb, var(--modal-accent, #ff9800) 80%, #ffffff 10%);
+            border-radius: 24px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88), 0 0 42px color-mix(in srgb, var(--modal-accent, #ff9800) 42%, transparent);
+            padding: 24px 22px;
+            position: relative;
+            text-align: center;
+        }
+        .ff-modal-close {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 179, 0, 0.45);
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .ff-modal-close:hover {
+            background: #ff9800;
+            color: #0b0e14;
+        }
+        .ff-modal-img-wrap {
+            height: 186px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            background: radial-gradient(circle, color-mix(in srgb, var(--modal-accent, #ff9800) 30%, transparent) 0%, rgba(7, 9, 14, 0.78) 75%);
+            border: 1px solid color-mix(in srgb, var(--modal-accent, #ff9800) 48%, transparent);
+            border-radius: 16px;
+            padding: 14px;
+        }
+        .ff-modal-img-wrap img {
+            max-height: 156px;
+            max-width: 100%;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.85));
+        }
+        .ff-modal-title {
+            margin: 10px 0 8px;
+            font-size: 22px;
+            font-weight: 900;
+            color: #ffe082;
+        }
+        .ff-modal-desc {
+            margin: 0 0 18px;
+            font-size: 15px;
+            color: #cbd5e1;
+            line-height: 1.65;
+        }
+        .ff-modal-copy {
+            background: linear-gradient(135deg, #fff176 0%, #ff9800 55%, #ff3d00 100%);
+            color: #0b0e14;
+            border: 1.5px solid #ffe082;
+            border-radius: 9999px;
+            padding: 9px 26px;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 111, 0, 0.42);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .ff-modal-copy:hover {
+            transform: scale(1.04);
+            filter: brightness(1.08);
+        }
+
+        /* Background Fire Embers & Click Sparks */
+        #ff-embers {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .ff-spark {
+            position: fixed;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff8e1 0%, #ffb300 55%, #ff5722 100%);
+            box-shadow: 0 0 10px #ff9800;
+            pointer-events: none;
+            z-index: 9998;
+            animation: sparkFly 0.52s ease-out forwards;
+        }
+        @keyframes sparkFly {
+            from {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0.15);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-logo-wrap::before,
+            .hero-logo-wrap::after,
+            .hero-logo-wrap img {
+                animation: none;
+            }
+            #ff-embers {
+                display: none;
+            }
+        }
+
         @media (max-width: 900px) {
             .table-scroll {
                 overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
             }
             th, td {
                 white-space: nowrap;
             }
         }
         @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+                padding: 16px 10px 36px;
+            }
             .char-stage {
                 grid-template-columns: 1fr;
                 gap: 14px;
             }
             .char-stand-box {
-                height: 300px;
+                height: 270px;
+            }
+            .char-stand-box::before {
+                width: 210px;
+                height: 210px;
+                top: 20px;
             }
             .char-stand-img {
-                max-height: 280px;
+                max-height: 252px;
             }
             .char-info-panel {
                 text-align: center;
@@ -571,37 +1359,180 @@
             }
         }
         @media (max-width: 600px) {
-            h1 {
-                font-size: 36px;
+            .hero-shell {
+                width: 100%;
+                padding: 20px 12px 24px;
+                border-radius: 20px;
+            }
+            .ff-panel {
+                width: 100%;
+                margin-top: 20px;
+                padding: 16px 12px;
+                border-radius: 18px;
+            }
+            .panel-header {
+                justify-content: center;
+                text-align: center;
+            }
+            .panel-title {
+                font-size: 18px;
+                width: 100%;
+            }
+            .search-input {
+                width: 100%;
+                max-width: 100%;
+            }
+            .filter-tabs {
+                justify-content: center;
+                gap: 7px;
+            }
+            .filter-tab {
+                padding: 7px 13px;
+                font-size: 13px;
+            }
+            .id-banner {
+                width: 100%;
+                border-radius: 18px;
+                padding: 10px 12px;
+                gap: 8px;
+            }
+            .id-chip {
+                width: 100%;
+                justify-content: center;
+            }
+            .copy-id-btn,
+            .like-text {
+                flex: 1 1 130px;
+                font-size: 14px;
+                padding: 7px 12px;
+            }
+            .actions-row {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: stretch;
+                gap: 10px;
             }
             .ff-main-btn {
-                font-size: 28px;
-                padding: 12px 30px;
+                width: 100%;
+                height: 100%;
+                font-size: 14.5px;
+                padding: 10px 8px;
+                min-height: 48px;
+                gap: 5px;
+            }
+            .weapons-grid,
+            .combos-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .emotes-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .emote-card {
+                padding: 10px 8px;
+            }
+            .emote-img-box {
+                height: 92px;
+            }
+            .emote-img-box img {
+                max-height: 76px;
+            }
+            .emote-name {
+                font-size: 14px;
+            }
+            .collab-hero-banner {
+                padding: 14px 12px;
+                justify-content: center;
+                text-align: center;
+            }
+            .collab-hero-info {
+                flex-direction: column;
+                flex: 1 1 100%;
+            }
+            .collab-hero-text .weapon-meta {
+                justify-content: center;
+            }
+            .collab-hero-text h2 {
+                font-size: 19px;
+            }
+            .collab-back-btn {
+                width: 100%;
+            }
+            .collab-icon-tile .weapon-meta {
+                gap: 4px;
+                justify-content: center;
+            }
+            .collab-icon-tile .cat-pill,
+            .collab-icon-tile .evo-lvl-badge {
+                font-size: 10.5px;
+                padding: 2px 7px;
+            }
+            .collab-tile-cta {
+                font-size: 11.5px;
+                padding: 5px 6px;
+            }
+            .ff-modal-card {
+                padding: 20px 14px;
+                border-radius: 20px;
+            }
+            .ff-modal-img-wrap {
+                height: 156px;
+            }
+            .ff-toast {
+                max-width: calc(100vw - 24px);
+                width: max-content;
+                font-size: 13.5px;
+                padding: 9px 16px;
+                white-space: normal;
+                text-align: center;
+            }
+            .site-footer {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+                padding: 14px;
+            }
+        }
+        @media (max-width: 360px) {
+            .ff-main-btn {
+                font-size: 13.5px;
+                padding: 9px 6px;
+            }
+            .collab-icons-grid,
+            .emotes-grid {
+                gap: 8px;
             }
         }
         </style>
     </head>
     <body>
-        <div class="id-banner" dir="rtl">
-            <div class="id-chip" id="copy-id-btn" title="اضغط لنسخ الآيدي">
-                <span class="id-tag">FF ID</span>
-                <strong dir="ltr">8115482028</strong>
-                <span class="copy-hint" id="copy-status">(انسخ)</span>
+        <canvas id="ff-embers" aria-hidden="true"></canvas>
+        <main class="hero-shell">
+            <div class="id-banner" dir="rtl">
+                <div class="id-chip">
+                    <span class="id-tag">FF ID</span>
+                    <strong dir="ltr" id="ff-id-value">8115482028</strong>
+                </div>
+                <button type="button" class="copy-id-btn" id="copy-id-btn">📋 نسخ الآيدي</button>
+                <button type="button" class="like-text" id="like-btn">ضعوا لايك 👍</button>
             </div>
-            <button type="button" class="like-text" id="like-btn">ضعوا لايك 👍</button>
-        </div>
 
-        <div class="hero-logo-wrap">
-            <img src="ff-logo.png" alt="Free Fire Logo">
-        </div>
-        <h1>MAHMOUDI TAHA FF</h1>
-        <div class="ff-divider"><span></span><i>◆</i><span></span></div>
-        <p class="subtitle">BOOYAH! • إعدادات الهيدشوت الاحترافية</p>
+            <div class="hero-logo-wrap">
+                <img src="ff-logo.png" alt="Free Fire Logo">
+            </div>
+            <h1>MAHMOUDI TAHA FF</h1>
+            <div class="ff-divider"><span></span><i>◆</i><span></span></div>
+            <p class="subtitle">BOOYAH! • إعدادات الهيدشوت الاحترافية</p>
 
-        <div class="actions-row" dir="rtl">
-        <button type="button" id="toggle-btn" class="ff-main-btn" aria-expanded="false">الحساسيات</button>
-            <button type="button" id="chars-btn" class="ff-main-btn" aria-expanded="false">الشخصيات</button>
-        </div>
+            <div class="actions-row" dir="rtl">
+                <button type="button" id="toggle-btn" class="ff-main-btn" aria-expanded="false">🎯 الحساسيات</button>
+                <button type="button" id="chars-btn" class="ff-main-btn" aria-expanded="false">🧑 الشخصيات</button>
+                <button type="button" id="weapons-btn" class="ff-main-btn" aria-expanded="false">🔫 الأسلحة</button>
+                <button type="button" id="evo-btn" class="ff-main-btn" aria-expanded="false">🐉 الأسلحة المطورة</button>
+                <button type="button" id="emotes-btn" class="ff-main-btn" aria-expanded="false">🕺 الرقصات</button>
+                <button type="button" id="collabs-btn" class="ff-main-btn" aria-expanded="false">🤝 التعاونات</button>
+            </div>
+        </main>
 
         <audio id="bg-music" src="song.mp3" autoplay loop preload="auto"></audio>
 
@@ -615,6 +1546,12 @@
                     placeholder="ابحث عن لاعب أو هاتف..."
                     aria-label="ابحث عن لاعب أو هاتف"
                 >
+            </div>
+
+            <div class="filter-tabs" id="sens-filter-tabs">
+                <button type="button" class="filter-tab active" data-group="all">الكل</button>
+                <button type="button" class="filter-tab" data-group="players">لاعبين محترفين ⭐</button>
+                <button type="button" class="filter-tab" data-group="devices">حسب الهاتف 📱</button>
             </div>
 
             <div class="table-scroll">
@@ -635,7 +1572,7 @@
                     <tbody id="sensitivity-body"></tbody>
                 </table>
             </div>
-            <p class="note">ملاحظة: هذه القيم تقريبية وشائعة لإعدادات الهيدشوت (0–100) وقد تختلف قليلًا حسب نوع الهاتف وDPI.</p>
+            <p class="note">اضغط على أي صف لنسخ إعدادات الحساسية كاملة! (القيم تقريبية 0–100 وقد تختلف حسب الهاتف وDPI).</p>
         </div>
 
         <div id="characters-container" class="ff-panel" dir="rtl">
@@ -651,7 +1588,7 @@
             </div>
 
             <div class="filter-tabs" id="char-filter-tabs">
-                <button type="button" class="filter-tab active" data-category="all">الكل (35)</button>
+                <button type="button" class="filter-tab active" data-category="all">الكل</button>
                 <button type="button" class="filter-tab" data-category="sniper">القناصين 🎯</button>
                 <button type="button" class="filter-tab" data-category="rush">هجوم وسرعة ⚡</button>
                 <button type="button" class="filter-tab" data-category="defense">دفاع وحماية 🛡️</button>
@@ -665,26 +1602,172 @@
                 </div>
 
                 <div id="char-swipe-track" class="char-swipe-track"></div>
+                <div class="carousel-progress"><div class="carousel-progress-bar" id="char-progress-bar"></div></div>
             </div>
 
             <div class="combos-grid">
                 <div class="combo-card">
                     <h3>🎯 كومبو القناص الصامت (AWM / Kar98k)</h3>
-                    <p><strong>إيريس</strong> (نشطة) + <strong>رافائيل</strong> + <strong>مارو</strong> + <strong>موكو</strong> (أو لورا للدقة)</p>
+                    <p>
+                        <button type="button" class="combo-jump" data-char="Iris">إيريس</button> (نشطة) +
+                        <button type="button" class="combo-jump" data-char="Rafael">رافائيل</button> +
+                        <button type="button" class="combo-jump" data-char="Maro">مارو</button> +
+                        <button type="button" class="combo-jump" data-char="Moco">موكو</button> /
+                        <button type="button" class="combo-jump" data-char="Laura">لورا</button>
+                    </p>
                 </div>
                 <div class="combo-card">
                     <h3>⚡ كومبو القناص السريع (Double Sniper)</h3>
-                    <p><strong>تاتسويا أو ألوك</strong> (نشطة) + <strong>رافائيل</strong> + <strong>مارو</strong> + <strong>كيلي</strong></p>
+                    <p>
+                        <button type="button" class="combo-jump" data-char="Tatsuya">تاتسويا</button> /
+                        <button type="button" class="combo-jump" data-char="Alok">ألوك</button> (نشطة) +
+                        <button type="button" class="combo-jump" data-char="Rafael">رافائيل</button> +
+                        <button type="button" class="combo-jump" data-char="Maro">مارو</button> +
+                        <button type="button" class="combo-jump" data-char="Kelly">كيلي</button>
+                    </p>
                 </div>
                 <div class="combo-card">
                     <h3>🛡️ كومبو القنص الدفاعي (Rank / Clash)</h3>
-                    <p><strong>كرونو أو كيه</strong> (نشطة) + <strong>رافائيل</strong> + <strong>لورا</strong> + <strong>نايري</strong></p>
+                    <p>
+                        <button type="button" class="combo-jump" data-char="Chrono">كرونو</button> /
+                        <button type="button" class="combo-jump" data-char="Captain Booyah">كيه</button> (نشطة) +
+                        <button type="button" class="combo-jump" data-char="Rafael">رافائيل</button> +
+                        <button type="button" class="combo-jump" data-char="Laura">لورا</button> +
+                        <button type="button" class="combo-jump" data-char="Nairi">نايري</button>
+                    </p>
                 </div>
             </div>
 
             <p class="note">نصيحة للقناصين: اجمع دائمًا بين رافائيل (كاتم) + مارو (ضرر المسافة) + موكو (كشف العدو) مع مهارة نشطة حسب أسلوبك.</p>
         </div>
 
+        <div id="weapons-container" class="ff-panel" dir="rtl">
+            <div class="panel-header">
+                <div class="panel-title">🔫 قائمة أسلحة فري فاير (ARSENAL)</div>
+                <input
+                    type="text"
+                    id="weapon-search-input"
+                    class="search-input"
+                    placeholder="ابحث عن سلاح أو ميزة..."
+                    aria-label="ابحث عن سلاح أو ميزة"
+                >
+            </div>
+
+            <div class="filter-tabs" id="weapon-filter-tabs">
+                <button type="button" class="filter-tab active" data-category="all">الكل</button>
+                <button type="button" class="filter-tab" data-category="sniper">قناصات وماركسمن 🎯</button>
+                <button type="button" class="filter-tab" data-category="ar">بنادق هجومية 🔥</button>
+                <button type="button" class="filter-tab" data-category="smg">رشاشات خفيفة ⚡</button>
+                <button type="button" class="filter-tab" data-category="shotgun">شوتقن 💥</button>
+            </div>
+
+            <div id="weapons-grid" class="weapons-grid"></div>
+            <p class="note">ملاحظة: اختر السلاح المناسب لمسافة القتال واضبط الحساسية لتحقيق أعلى نسبة هيدشوت.</p>
+        </div>
+
+        <div id="evo-container" class="ff-panel" dir="rtl">
+            <div class="panel-header">
+                <div class="panel-title">🐉 الأسلحة المطورة — EVO GUNS (LVL 7 MAX)</div>
+                <input
+                    type="text"
+                    id="evo-search-input"
+                    class="search-input"
+                    placeholder="ابحث عن سلاح مطور..."
+                    aria-label="ابحث عن سلاح مطور"
+                >
+            </div>
+
+            <div class="filter-tabs" id="evo-filter-tabs">
+                <button type="button" class="filter-tab active" data-category="all">الكل</button>
+                <button type="button" class="filter-tab" data-category="ar">بنادق AR 🔥</button>
+                <button type="button" class="filter-tab" data-category="smg">رشاشات SMG ⚡</button>
+                <button type="button" class="filter-tab" data-category="shotgun">شوتقن 💥</button>
+                <button type="button" class="filter-tab" data-category="marksman">ماركسمن 🎯</button>
+            </div>
+
+            <div id="evo-grid" class="weapons-grid"></div>
+            <p class="note">مميزات أسلحة الإيفو (Level 7): شكل متطور، رقصة حصرية، تأثير ضربات خاص، وصندوق لوت مميز عند التصفية.</p>
+        </div>
+
+        <div id="emotes-container" class="ff-panel" dir="rtl">
+            <div class="panel-header">
+                <div class="panel-title">🕺 جميع رقصات فري فاير</div>
+                <input
+                    type="text"
+                    id="emote-search-input"
+                    class="search-input"
+                    placeholder="ابحث باسم الرقصة أو ID..."
+                    aria-label="ابحث باسم الرقصة أو ID"
+                >
+            </div>
+
+            <div class="filter-tabs" id="emote-filter-tabs">
+                <button type="button" class="filter-tab active" data-rare="all">الكل</button>
+                <button type="button" class="filter-tab" data-rare="RED">ميثيك 🔥</button>
+                <button type="button" class="filter-tab" data-rare="ORANGE">أسطوري ⭐</button>
+                <button type="button" class="filter-tab" data-rare="PURPLE">بنفسجي 💎</button>
+                <button type="button" class="filter-tab" data-rare="BLUE">أزرق ⚡</button>
+                <button type="button" class="filter-tab" data-rare="GREEN">كلاسيكي 🟢</button>
+            </div>
+
+            <div id="emotes-grid" class="emotes-grid"></div>
+            <div id="emotes-load-more" class="load-more-row"></div>
+        </div>
+
+        <div id="collabs-container" class="ff-panel" dir="rtl">
+            <div class="panel-header">
+                <div class="panel-title">🤝 تعاونات فري فاير (الأنمي والمسلسلات والشركات)</div>
+                <input
+                    type="text"
+                    id="collab-search-input"
+                    class="search-input"
+                    placeholder="ابحث عن أنمي، مسلسل، أو سكن..."
+                    aria-label="ابحث عن أنمي أو تعاون أو سكن"
+                >
+            </div>
+
+            <div class="filter-tabs" id="collab-filter-tabs">
+                <button type="button" class="filter-tab active" data-category="all">الكل</button>
+                <button type="button" class="filter-tab" data-category="anime">أنمي 🎌</button>
+                <button type="button" class="filter-tab" data-category="series">مسلسلات وأفلام 🎬</button>
+                <button type="button" class="filter-tab" data-category="games">ألعاب 🎮</button>
+                <button type="button" class="filter-tab" data-category="music">فرق ومشاهير 🎤</button>
+                <button type="button" class="filter-tab" data-category="brands">سيارات وماركات 🏎️</button>
+            </div>
+
+            <div id="collab-icons-grid" class="collab-icons-grid"></div>
+
+            <div id="collab-detail-view" class="collab-detail-view">
+                <div id="collab-hero-banner" class="collab-hero-banner"></div>
+                <div id="collab-subtabs" class="filter-tabs"></div>
+                <div id="collab-items-grid" class="emotes-grid"></div>
+            </div>
+
+            <p class="note">اضغط على أي أيقونة (مثل ناروتو أو لا كاسا دي بابيل أو أي أنمي) لعرض جميع حزمه وسكناته وأسلحته.</p>
+        </div>
+
+        <footer class="site-footer" dir="rtl">
+            <span><strong>MAHMOUDI TAHA FF</strong> • BOOYAH! • FF ID: <strong dir="ltr">8115482028</strong></span>
+            <button type="button" class="back-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">العودة للأعلى ↑</button>
+        </footer>
+
+        <div id="ff-toast" class="ff-toast" dir="rtl" role="status" aria-live="polite"></div>
+
+        <div id="item-modal" class="ff-modal-backdrop" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="ff-modal-card" id="modal-card">
+                <button type="button" class="ff-modal-close" id="modal-close-btn" aria-label="إغلاق">×</button>
+                <div class="ff-modal-img-wrap">
+                    <img id="modal-img" src="" alt="">
+                </div>
+                <div class="weapon-meta" id="modal-badges"></div>
+                <h2 class="ff-modal-title" id="modal-title"></h2>
+                <p class="evo-stats" id="modal-stats"></p>
+                <p class="ff-modal-desc" id="modal-desc"></p>
+                <button type="button" class="ff-modal-copy" id="modal-copy-btn">📋 نسخ التفاصيل</button>
+            </div>
+        </div>
+
+        <script src="emotes.js"></script>
         <script>
             const sensitivities = [
                 ['فيكسا (FIXA)', 98, 92, 85, 80, 55, 70, '45%', '550'],
@@ -711,52 +1794,105 @@
 
             const tbody = document.getElementById('sensitivity-body');
             const searchInput = document.getElementById('search-input');
+            const sensTabs = document.querySelectorAll('#sens-filter-tabs .filter-tab');
+            let currentSensGroup = 'all';
 
-            function renderTable(query = '') {
-                const normalized = query.trim().toLowerCase();
-                const filtered = sensitivities.filter((row) =>
-                    row[0].toLowerCase().includes(normalized)
-                );
+            function renderTable() {
+                const normalized = searchInput.value.trim().toLowerCase();
+                const filtered = sensitivities.filter((row, idx) => {
+                    const isDevice = idx >= 15;
+                    const matchesGroup =
+                        currentSensGroup === 'all' ||
+                        (currentSensGroup === 'players' && !isDevice) ||
+                        (currentSensGroup === 'devices' && isDevice);
+                    return matchesGroup && row[0].toLowerCase().includes(normalized);
+                });
 
                 tbody.innerHTML = filtered
                     .map((row) => {
                         const cells = row.map((cell, index) => {
+                            if (index === 0) {
+                                return `<td>${cell}<span class="sens-copy-hint">📋</span></td>`;
+                            }
                             if (index === 8) {
                                 return `<td><span class="dpi-badge">${cell}</span></td>`;
                             }
-                            if (typeof cell === 'number' && cell >= 98) {
-                                return `<td class="stat-max">${cell}</td>`;
+                            if (typeof cell === 'number') {
+                                const barColor = cell >= 98 ? '#ffb300' : cell >= 90 ? '#fb923c' : '#38bdf8';
+                                const cls = cell >= 98 ? 'stat-max' : '';
+                                return `<td class="${cls}">
+                                    <div class="sens-cell-val">
+                                        <span>${cell}</span>
+                                        <span class="sens-bar"><i style="width:${cell}%;background:${barColor};"></i></span>
+                                    </div>
+                                </td>`;
                             }
                             return `<td>${cell}</td>`;
                         });
-                        return `<tr>${cells.join('')}</tr>`;
+                        const summary = `${row[0]} | عام: ${row[1]} | نقطة حمراء: ${row[2]} | 2X: ${row[3]} | 4X: ${row[4]} | قناصة: ${row[5]} | نظرة حرة: ${row[6]} | زر الإطلاق: ${row[7]} | DPI: ${row[8]}`;
+                        return `<tr data-copy="${escapeHtml(summary)}" title="اضغط لنسخ الحساسية">${cells.join('')}</tr>`;
                     })
                     .join('');
             }
 
             renderTable();
-            searchInput.addEventListener('input', (e) => renderTable(e.target.value));
+            searchInput.addEventListener('input', renderTable);
+            sensTabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    sensTabs.forEach((t) => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentSensGroup = tab.dataset.group;
+                    renderTable();
+                });
+            });
+            tbody.addEventListener('click', async (e) => {
+                const tr = e.target.closest('tr[data-copy]');
+                if (!tr) return;
+                await copyText(tr.dataset.copy);
+                showToast('✓ تم نسخ إعدادات الحساسية!');
+            });
 
             const toggleBtn = document.getElementById('toggle-btn');
             const charsBtn = document.getElementById('chars-btn');
+            const weaponsBtn = document.getElementById('weapons-btn');
+            const evoBtn = document.getElementById('evo-btn');
+            const emotesBtn = document.getElementById('emotes-btn');
+            const collabsBtn = document.getElementById('collabs-btn');
             const container = document.getElementById('sensitivity-container');
             const charsContainer = document.getElementById('characters-container');
+            const weaponsContainer = document.getElementById('weapons-container');
+            const evoContainer = document.getElementById('evo-container');
+            const emotesContainer = document.getElementById('emotes-container');
+            const collabsContainer = document.getElementById('collabs-container');
 
-            function togglePanel(panelToToggle, btnToToggle, otherPanel, otherBtn) {
-                const isVisible = panelToToggle.classList.toggle('visible');
-                btnToToggle.setAttribute('aria-expanded', String(isVisible));
-                if (isVisible) {
-                    otherPanel.classList.remove('visible');
-                    otherBtn.setAttribute('aria-expanded', 'false');
-                }
-            }
+            const menuPanels = [
+                { btn: toggleBtn, panel: container },
+                { btn: charsBtn, panel: charsContainer },
+                { btn: weaponsBtn, panel: weaponsContainer },
+                { btn: evoBtn, panel: evoContainer },
+                { btn: emotesBtn, panel: emotesContainer },
+                { btn: collabsBtn, panel: collabsContainer }
+            ];
 
-            toggleBtn.addEventListener('click', () =>
-                togglePanel(container, toggleBtn, charsContainer, charsBtn)
-            );
-            charsBtn.addEventListener('click', () =>
-                togglePanel(charsContainer, charsBtn, container, toggleBtn)
-            );
+            menuPanels.forEach(({ btn, panel }) => {
+                btn.addEventListener('click', () => {
+                    const isVisible = panel.classList.toggle('visible');
+                    btn.classList.toggle('active', isVisible);
+                    btn.setAttribute('aria-expanded', String(isVisible));
+                    if (isVisible) {
+                        menuPanels.forEach((other) => {
+                            if (other.panel !== panel) {
+                                other.panel.classList.remove('visible');
+                                other.btn.classList.remove('active');
+                                other.btn.setAttribute('aria-expanded', 'false');
+                            }
+                        });
+                        setTimeout(() => {
+                            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }, 60);
+                    }
+                });
+            });
 
             const characters = [
                 { name: 'رافائيل (Rafael)', category: 'sniper', catLabel: 'قناصين 🎯', type: 'كامنة', skill: 'Dead Silent', desc: 'كاتم صوت تلقائي لبنادق القنص وMarksman عند إطلاق النار، مع تسريع نزيف الأعداء المسقطين.', use: 'AWM / M82B / Kar98k', img: 'https://static.wikia.nocookie.net/freefire/images/c/cb/Rafael.png/revision/latest/scale-to-width-down/344?cb=20230130023455' },
@@ -820,12 +1956,19 @@
 
             const charTrack = document.getElementById('char-swipe-track');
             const charCounter = document.getElementById('char-counter');
+            const charProgressBar = document.getElementById('char-progress-bar');
             const charSearchInput = document.getElementById('char-search-input');
             const filterTabs = document.querySelectorAll('#char-filter-tabs .filter-tab');
 
             let currentCategory = 'all';
             let filteredCharacters = [...characters];
             let slideObserver = null;
+
+            function updateCharProgress(index, total) {
+                charCounter.textContent = `${index + 1} / ${total}`;
+                const pct = total > 0 ? ((index + 1) / total) * 100 : 0;
+                charProgressBar.style.width = `${pct}%`;
+            }
 
             function renderSlides() {
                 if (slideObserver) {
@@ -836,10 +1979,11 @@
                 if (filteredCharacters.length === 0) {
                     charTrack.innerHTML = '<div class="char-slide"><div class="empty-state">لا توجد شخصية مطابقة للبحث.</div></div>';
                     charCounter.textContent = '0 / 0';
+                    charProgressBar.style.width = '0%';
                     return;
                 }
 
-                charCounter.textContent = `1 / ${filteredCharacters.length}`;
+                updateCharProgress(0, filteredCharacters.length);
 
                 charTrack.innerHTML = filteredCharacters
                     .map((c, idx) => {
@@ -886,7 +2030,7 @@
                         entries.forEach((entry) => {
                             if (entry.isIntersecting) {
                                 const idx = Number(entry.target.dataset.index);
-                                charCounter.textContent = `${idx + 1} / ${filteredCharacters.length}`;
+                                updateCharProgress(idx, filteredCharacters.length);
                             }
                         });
                     },
@@ -897,6 +2041,24 @@
                     slideObserver.observe(slide);
                 });
             }
+
+            document.querySelectorAll('.combo-jump').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const targetKey = btn.dataset.char.toLowerCase();
+                    currentCategory = 'all';
+                    filterTabs.forEach((t) => t.classList.toggle('active', t.dataset.category === 'all'));
+                    charSearchInput.value = '';
+                    applyCharacterFilters();
+                    const idx = filteredCharacters.findIndex((c) => c.name.toLowerCase().includes(targetKey));
+                    if (idx >= 0) {
+                        const slide = charTrack.querySelector(`.char-slide[data-index="${idx}"]`);
+                        if (slide) {
+                            slide.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                            updateCharProgress(idx, filteredCharacters.length);
+                        }
+                    }
+                });
+            });
 
             function applyCharacterFilters() {
                 const query = charSearchInput.value.trim().toLowerCase();
@@ -945,23 +2107,1160 @@
                 charTrack.classList.remove('dragging');
             });
 
-            const copyBtn = document.getElementById('copy-id-btn');
-            const copyStatus = document.getElementById('copy-status');
-            copyBtn.addEventListener('click', async () => {
-                try {
-                    await navigator.clipboard.writeText('8115482028');
-                    copyStatus.textContent = '✓ تم النسخ';
-                    setTimeout(() => {
-                        copyStatus.textContent = '(انسخ)';
-                    }, 1800);
-                } catch {
-                    copyStatus.textContent = '8115482028';
+            const weapons = [
+                { name: 'AWM', category: 'sniper', catLabel: 'قناص 🎯', tag: 'هيدشوت قاتل', desc: 'أشهر قناص في فري فاير بضرر عالٍ جدًا ومنظار 8X للضربات الدقيقة.', tip: 'القنص البعيد', img: 'https://static.wikia.nocookie.net/freefire/images/c/ce/AWM.png/revision/latest/scale-to-width-down/300?cb=20230126113936' },
+                { name: 'M82B', category: 'sniper', catLabel: 'قناص 🎯', tag: 'مخترق الثلج', desc: 'يخترق الجدران الثلجية ويلحق ضررًا مضاعفًا بالثلج والمركبات.', tip: 'ضد الجدران الثلجية', img: 'https://static.wikia.nocookie.net/freefire/images/0/06/M82B.png/revision/latest/scale-to-width-down/300?cb=20230126110224' },
+                { name: 'VSK94', category: 'sniper', catLabel: 'قناص 🎯', tag: 'قنص سريع', desc: 'قناص خفيف وسريع في فتح المنظار والتصويب لمواجهات القناصين السريعة.', tip: 'سحب سريع', img: 'https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/20246/e7f33ba7124e80b60d6fd9149de7601f.png' },
+                { name: 'SVD', category: 'sniper', catLabel: 'ماركسمن 🎯', tag: 'ضرر مرتفع', desc: 'بندقية شبه آلية بضرر كبير جدًا من المسافات المتوسطة والبعيدة.', tip: 'وان تاب بعيد', img: 'https://static.wikia.nocookie.net/freefire/images/3/33/SVD.png/revision/latest/scale-to-width-down/300?cb=20230126114157' },
+                { name: 'M14', category: 'sniper', catLabel: 'ماركسمن / AR 🎯', tag: 'مدى طويل', desc: 'دقة وثبات عالٍ على المسافات البعيدة مع ضرر ممتاز لكل طلقة.', tip: 'تثبيت الإيم', img: 'https://static.wikia.nocookie.net/freefire/images/b/b4/M14.png/revision/latest?cb=20230126110400' },
+                { name: 'VSS', category: 'sniper', catLabel: 'ماركسمن كاتم 🎯', tag: 'كاتم + نزيف', desc: 'مزود بكاتم صوت مدمج ومنظار 4X مع ضرر نزيف مستمر بعد الإصابة.', tip: 'قنص صامت', img: 'https://static.wikia.nocookie.net/freefire/images/f/fc/VSS.png/revision/latest/scale-to-width-down/300?cb=20230127014447' },
+
+                { name: 'AK (AK47)', category: 'ar', catLabel: 'بندقية هجومية 🔥', tag: 'هيدشوت قوي', desc: 'من أقوى أسلحة الهيدشوت في المدى المتوسط بفضل ضررها المرتفع.', tip: 'مدى متوسط', img: 'https://static.wikia.nocookie.net/freefire/images/b/b7/AK.png/revision/latest/scale-to-width-down/300?cb=20230127020350' },
+                { name: 'GROZA', category: 'ar', catLabel: 'بندقية هجومية 🔥', tag: 'سلاح دروب', desc: 'توازن مثالي بين الضرر والثبات والمدى، من أفضل أسلحة الدروب.', tip: 'قتال شامل', img: 'https://static.wikia.nocookie.net/freefire/images/a/a6/GROZA.png/revision/latest/scale-to-width-down/300?cb=20230127020432' },
+                { name: 'SCAR', category: 'ar', catLabel: 'بندقية هجومية 🔥', tag: 'تحكم سهل', desc: 'سلاح متوازن وثابت يسهل التحكم بارتداده لرفع الإيم نحو الرأس.', tip: 'مناسب للجميع', img: 'https://static.wikia.nocookie.net/freefire/images/1/16/SCAR.png/revision/latest/scale-to-width-down/300?cb=20230126110913' },
+                { name: 'M4A1', category: 'ar', catLabel: 'بندقية هجومية 🔥', tag: 'ثبات عالٍ', desc: 'دقة ممتازة في المدى المتوسط والبعيد خصوصًا مع التطوير.', tip: 'دقة طويلة', img: 'https://static.wikia.nocookie.net/freefire/images/a/a1/M4A1.png/revision/latest/scale-to-width-down/300?cb=20230127020239' },
+                { name: 'XM8', category: 'ar', catLabel: 'بندقية هجومية 🔥', tag: 'منظار 2X مدمج', desc: 'يأتي بمنظار 2X جاهز وسرعة حركة وإطلاق ممتازة في القتال.', tip: 'كلاش سكواد', img: 'https://static.wikia.nocookie.net/freefire/images/3/3c/XM8.png/revision/latest/scale-to-width-down/300?cb=20230126111239' },
+                { name: 'FAMAS', category: 'ar', catLabel: 'بندقية هجومية 🔥', tag: '3 طلقات سريعة', desc: 'إطلاق ثلاثي سريع جدًا يحقق هيدشوت فوريًا عند السحب للأعلى.', tip: 'سحب متقطع', img: 'https://static.wikia.nocookie.net/freefire/images/2/21/FAMAS.png/revision/latest/scale-to-width-down/300?cb=20230126110826' },
+                { name: 'AN94', category: 'ar', catLabel: 'بندقية هجومية 🔥', tag: 'ضرر مستقر', desc: 'ضرر جيد ومعدل إطلاق ثابت ممتاز للاشتباكات المتوسطة.', tip: 'مدى متوسط', img: 'https://static.wikia.nocookie.net/freefire/images/3/3d/AN94.png/revision/latest/scale-to-width-down/300?cb=20230126110850' },
+                { name: 'AUG', category: 'ar', catLabel: 'بندقية هجومية 🔥', tag: 'إطلاق سريع', desc: 'مزود بمنظار 2X وسرعة إطلاق عالية لالتقاط الأعداء أثناء الحركة.', tip: 'هجوم سريع', img: 'https://static.wikia.nocookie.net/freefire/images/d/dc/AUG.png/revision/latest/scale-to-width-down/300?cb=20230127020652' },
+                { name: 'PARAFAL', category: 'ar', catLabel: 'بندقية هجومية 🔥', tag: 'ضربة ثقيلة', desc: 'بندقية بضرر فردي قوي جدًا لكل طلقة، قاتلة في الضربات الدقيقة.', tip: 'هيدشوت ثقيل', img: 'https://static.wikia.nocookie.net/freefire/images/d/dc/PARAFAL.png/revision/latest/scale-to-width-down/300?cb=20230127020734' },
+                { name: 'M60', category: 'ar', catLabel: 'رشاش ثقيل 🔥', tag: '60 طلقة', desc: 'مخزن كبير مثالي لإطلاق النار المتواصل وتدمير الجدران الثلجية.', tip: 'تدمير الثلج', img: 'https://static.wikia.nocookie.net/freefire/images/2/2a/M60.png/revision/latest/scale-to-width-down/300?cb=20230126110442' },
+                { name: 'M249', category: 'ar', catLabel: 'رشاش ثقيل 🔥', tag: '100 طلقة', desc: 'سلاح دروب بمخزن ضخم للسيطرة على الساحة ودعم السكواد.', tip: 'دعم السكواد', img: 'https://static.wikia.nocookie.net/freefire/images/9/96/M249.png/revision/latest/scale-to-width-down/300?cb=20230125102846' },
+                { name: 'RPK', category: 'ar', catLabel: 'رشاش ثقيل 🔥', tag: 'نيران مستمرة', desc: 'رشاش خفيف ثقيل العيار بمخزن واسع لقمع الأعداء في الاشتباكات.', tip: 'قمع وتغطية', img: 'https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/20269/1e31b81d4ed25a10d89166a1a275d8a1.png' },
+
+                { name: 'MP40', category: 'smg', catLabel: 'رشاش خفيف ⚡', tag: 'أسرع إطلاق', desc: 'ملك المدى القريب بمعدل إطلاق نار خارق وسحب هيدشوت سريع جدًا.', tip: 'مدى قريب جدًا', img: 'https://static.wikia.nocookie.net/freefire/images/1/1b/MP40.png/revision/latest/scale-to-width-down/300?cb=20230126111057' },
+                { name: 'UMP', category: 'smg', catLabel: 'رشاش خفيف ⚡', tag: 'اختراق دروع', desc: 'أحد أفضل أسلحة الكلاش سكواد بفضل اختراق الدروع وثبات الهيدشوت.', tip: 'رش وهيدشوت', img: 'https://static.wikia.nocookie.net/freefire/images/6/67/UMP.png/revision/latest/scale-to-width-down/300?cb=20230126110940' },
+                { name: 'THOMPSON', category: 'smg', catLabel: 'رشاش خفيف ⚡', tag: 'مخزن كبير', desc: 'ثبات رائع ومخزن 42 طلقة مع سرعة حركة ممتازة أثناء الرش.', tip: 'اشتباك قريب', img: 'https://static.wikia.nocookie.net/freefire/images/e/eb/THOMPSON.png/revision/latest/scale-to-width-down/300?cb=20230127014549' },
+                { name: 'MAC10', category: 'smg', catLabel: 'رشاش خفيف ⚡', tag: 'كاتم مدمج', desc: 'رشاش خفيف سريع جدًا ومزود بكاتم صوت مدمج للتسلل والهجوم.', tip: 'هجوم خفي', img: 'https://static.wikia.nocookie.net/freefire/images/6/62/MAC10.png/revision/latest/scale-to-width-down/300?cb=20230126110326' },
+                { name: 'MP5', category: 'smg', catLabel: 'رشاش خفيف ⚡', tag: 'استقرار عالٍ', desc: 'رشاش خفيف ومستقر يحقق ضربات رأس متتابعة بسهولة في القريب.', tip: 'بداية الجولات', img: 'https://static.wikia.nocookie.net/freefire/images/d/d5/MP5.png/revision/latest/scale-to-width-down/300?cb=20230126111320' },
+                { name: 'P90', category: 'smg', catLabel: 'رشاش خفيف ⚡', tag: '50 طلقة', desc: 'مخزن 50 طلقة ومعدل إطلاق متواصل لمواجهة أكثر من خصم.', tip: 'رش متواصل', img: 'https://static.wikia.nocookie.net/freefire/images/c/c2/P90.png/revision/latest/scale-to-width-down/300?cb=20230127014331' },
+
+                { name: 'SPAS12', category: 'shotgun', catLabel: 'شوتقن 💥', tag: 'طلقة قوية', desc: 'شوتقن بضرر مرتفع جدًا في المواجهات القريبة وفعّال مع السحب.', tip: 'وان تاب قريب', img: 'https://static.wikia.nocookie.net/freefire/images/6/60/SPAS12.png/revision/latest/scale-to-width-down/300?cb=20230126113425' },
+                { name: 'Trogon', category: 'shotgun', catLabel: 'شوتقن 💥', tag: 'وضعان للقتال', desc: 'سلاح قوي جدًا يجمع بين الشوتقن ثلاثي الطلقات ووضع قاذف القنابل.', tip: 'قريب وتدمير ثلج', img: 'https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202212/3d5049d73829111f5fde250b61cda07f.png' },
+                { name: 'M590', category: 'shotgun', catLabel: 'شوتقن 💥', tag: 'شوتقن متفجر', desc: 'شوتقن حديث قوي جدًا في المدى القريب مع طلقة ذات تأثير واسع.', tip: 'اقتحام المنازل', img: 'https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202412/911ef415c743f4618332b079fec0c547.png' },
+                { name: 'Winchester', category: 'shotgun', catLabel: 'شوتقن 💥', tag: 'دقة ومدى', desc: 'شوتقن أنيق بدقة عالية ومدى أفضل قليلًا للمناورات القريبة.', tip: 'مناورة قريبة', img: 'https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202510/efd3e2a5d59ed24c247abaadfff97022.png' }
+            ];
+
+            function buildWeaponFallback(name, accent = '#ff9800') {
+                const label = name.replace(/[^A-Za-z0-9]/g, '').slice(0, 6).toUpperCase() || 'EVO';
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="100" viewBox="0 0 240 100">
+                    <rect x="10" y="10" width="220" height="80" rx="8" fill="#121829" stroke="${accent}" stroke-width="2.5"/>
+                    <text x="120" y="58" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="24" font-weight="bold" fill="${accent}">${label}</text>
+                </svg>`;
+                return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+            }
+
+            function setupArsenalPanel({
+                items,
+                gridId,
+                searchId,
+                tabsSelector,
+                isEvo = false,
+                tipLabel,
+                emptyText = 'لا يوجد سلاح مطابق للبحث.',
+                copyLabel = '📋 نسخ معلومات السلاح'
+            }) {
+                const resolvedTipLabel = tipLabel || (isEvo ? 'الميزة الخاصة' : 'أفضل استخدام');
+                const grid = document.getElementById(gridId);
+                const searchEl = document.getElementById(searchId);
+                const tabs = document.querySelectorAll(tabsSelector);
+                let activeCat = 'all';
+
+                function render() {
+                    const query = searchEl.value.trim().toLowerCase();
+                    const filtered = items.filter((item) => {
+                        const matchesCategory = activeCat === 'all' || item.category === activeCat;
+                        const matchesQuery =
+                            !query ||
+                            item.name.toLowerCase().includes(query) ||
+                            item.catLabel.toLowerCase().includes(query) ||
+                            item.tag.toLowerCase().includes(query) ||
+                            item.desc.toLowerCase().includes(query) ||
+                            item.tip.toLowerCase().includes(query) ||
+                            (item.stats && item.stats.toLowerCase().includes(query));
+                        return matchesCategory && matchesQuery;
+                    });
+
+                    if (filtered.length === 0) {
+                        grid.innerHTML = `<div class="empty-state">${emptyText}</div>`;
+                        return;
+                    }
+
+                    grid.innerHTML = filtered
+                        .map((item, idx) => {
+                            const fallbackSrc = buildWeaponFallback(item.name, item.accent || '#ff9800');
+                            const imgSrc = item.img || fallbackSrc;
+                            const cardClass = isEvo ? 'weapon-card evo-card' : 'weapon-card';
+                            const styleAttr = isEvo && item.accent ? `style="--evo-accent: ${item.accent};"` : '';
+                            const rightBadge = isEvo
+                                ? `<span class="evo-lvl-badge">${item.tag}</span>`
+                                : `<span class="type-badge type-active">${item.tag}</span>`;
+                            const statsHtml = isEvo && item.stats ? `<p class="evo-stats">📊 ${item.stats}</p>` : '';
+
+                            return `<div class="${cardClass}" ${styleAttr} data-idx="${idx}">
+                                <div>
+                                    <div class="weapon-img-box">
+                                        <img
+                                            src="${imgSrc}"
+                                            alt="${item.name}"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            data-fallback="${fallbackSrc}"
+                                            onerror="if(!this.dataset.failed){this.dataset.failed='1';this.src=this.dataset.fallback;}"
+                                        >
+                                    </div>
+                                    <div class="weapon-meta">
+                                        <span class="cat-pill">${item.catLabel}</span>
+                                        ${rightBadge}
+                                    </div>
+                                    <h2 class="weapon-name">${item.name}</h2>
+                                    ${statsHtml}
+                                    <p class="weapon-desc">${item.desc}</p>
+                                </div>
+                                <div class="char-use-row">
+                                    <span>${resolvedTipLabel}:</span>
+                                    <span class="dpi-badge">${item.tip}</span>
+                                </div>
+                            </div>`;
+                        })
+                        .join('');
+
+                    grid.querySelectorAll('.weapon-card').forEach((card) => {
+                        card.addEventListener('click', () => {
+                            const item = filtered[Number(card.dataset.idx)];
+                            if (!item) return;
+                            openItemModal({
+                                title: item.name,
+                                img: item.img || buildWeaponFallback(item.name, item.accent || '#ff9800'),
+                                fallback: buildWeaponFallback(item.name, item.accent || '#ff9800'),
+                                accent: item.accent || '#ff9800',
+                                badges: `<span class="cat-pill">${item.catLabel}</span><span class="evo-lvl-badge">${item.tag}</span>`,
+                                stats: item.stats ? `📊 ${item.stats}` : '',
+                                desc: `${item.desc} (${resolvedTipLabel}: ${item.tip})`,
+                                copyValue: `${item.name} - ${item.stats || item.tag} (${item.tip})`,
+                                copyLabel
+                            });
+                        });
+                    });
                 }
+
+                render();
+                searchEl.addEventListener('input', render);
+                tabs.forEach((tab) => {
+                    tab.addEventListener('click', () => {
+                        tabs.forEach((t) => t.classList.remove('active'));
+                        tab.classList.add('active');
+                        activeCat = tab.dataset.category;
+                        render();
+                    });
+                });
+            }
+
+            setupArsenalPanel({
+                items: weapons,
+                gridId: 'weapons-grid',
+                searchId: 'weapon-search-input',
+                tabsSelector: '#weapon-filter-tabs .filter-tab'
+            });
+
+            const evoWeapons = [
+                { name: 'AK47 - التنين الأزرق (Blue Flame Draco)', category: 'ar', catLabel: 'AR مطور 🔥', tag: 'EVO LVL 7', stats: 'معدل الإطلاق ++ | الضرر +', desc: 'أشهر سلاح مطور في تاريخ فري فاير؛ يمنح سلاسة هيدشوت خرافية ورقصة التنين الأزرق.', tip: 'تدمير الثلج أسرع', accent: '#38bdf8', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907192407.png' },
+                { name: 'MP40 - الكوبرا المفترسة (Predatory Cobra)', category: 'smg', catLabel: 'SMG مطور ⚡', tag: 'EVO LVL 7', stats: 'الضرر ++ | معدل الإطلاق +', desc: 'أقوى سكن إيفو للمواجهات القريبة بتحول كوبرا وتأثير تصفية ناري ورقصة أسطورية.', tip: 'ضرر مضاعف عند الضرب من الخلف', accent: '#ef4444', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907192607.png' },
+                { name: 'SCAR - ميغالودون ألفا (Megalodon Alpha)', category: 'ar', catLabel: 'AR مطور 🔥', tag: 'EVO LVL 7', stats: 'معدل الإطلاق + | الضرر +', desc: 'تصميم قرش ميكانيكي أحمر بثبات ممتاز وضرر إضافي مدمّر للدروع والخوذات.', tip: 'كسر الدروع بسرعة', accent: '#f43f5e', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907192507.png' },
+                { name: 'UMP - يوم البوياه (Booyah Day 2021)', category: 'smg', catLabel: 'SMG مطور ⚡', tag: 'EVO LVL 7', stats: 'الضرر ++ | معدل الإطلاق +', desc: 'سلاح إيفو سريع وخفيف يعزز ضرر المدى القريب والمتوسط، ممتاز للكلاش سكواد.', tip: 'سرعة سحب وهيدشوت', accent: '#ffb300', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907193007.png' },
+                { name: 'M1014 - التنين الأخضر (Green Flame Draco)', category: 'shotgun', catLabel: 'شوتقن مطور 💥', tag: 'EVO LVL 7', stats: 'الضرر + | معدل الإطلاق ++', desc: 'أول شوتقن إيفو في اللعبة بلهب أخضر وتأثير قضاء مميز وقوة خارقة من قريب.', tip: 'إعادة تلقيم بعد التصفية', accent: '#22c55e', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907192707.png' },
+                { name: 'XM8 - حارس القدر (Destiny Guardian)', category: 'ar', catLabel: 'AR مطور 🔥', tag: 'EVO LVL 7', stats: 'الضرر ++ | معدل الإطلاق +', desc: 'سلاح برق أزرق بمنظار 2X وتأثير صعق كهربائي مع زيادة الضرر من المرتفعات.', tip: 'ضرر إضافي من الأعلى', accent: '#60a5fa', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907192807.png' },
+                { name: 'FAMAS - الابتسامة الشيطانية (Demonic Grin)', category: 'ar', catLabel: 'AR مطور 🔥', tag: 'EVO LVL 7', stats: 'الضرر ++ | معدل الإطلاق +', desc: 'طاقة بنفسجية شيطانية ترفع ضرر الطلقات المتتالية وتظهر جمجمة عند التصفية.', tip: 'زيادة الضرر أثناء الحركة', accent: '#c084fc', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907192907.png' },
+                { name: 'M1887 - قاهر التستر (Sterling Conqueror)', category: 'shotgun', catLabel: 'شوتقن مطور 💥', tag: 'EVO LVL 7', stats: 'الضرر ++ | معدل الإطلاق +', desc: 'أفخم شوتقن إيفو باللون الأبيض والذهبي لضربات الوان تاب القاتلة من قريب.', tip: 'تقوية الطلقة الأولى', accent: '#fde047', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907193507.png' },
+                { name: 'MP5 - ألوهية البلاتين (Platinum Divinity)', category: 'smg', catLabel: 'SMG مطور ⚡', tag: 'EVO LVL 7', stats: 'معدل الإطلاق ++ | الضرر +', desc: 'أجنحة طاقة سماوية مضيئة ومعدل إطلاق سريع جدًا للقتال القريب السريع.', tip: 'تلقيم تلقائي جزئي', accent: '#67e8f9', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907193307.png' },
+                { name: 'M4A1 - التنين الجهنمي (Infernal Draco)', category: 'ar', catLabel: 'AR مطور 🔥', tag: 'EVO LVL 7', stats: 'معدل الإطلاق ++ | الضرر +', desc: 'نسخة تنين برتقالي جهنمي تمنح سرعة إطلاق عالية وثباتًا مدهشًا للمدى المتوسط.', tip: 'رقصة وتأثير لهب', accent: '#fb923c', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907193107.png' },
+                { name: 'AN94 - العواء الشرير (Evil Howler)', category: 'ar', catLabel: 'AR مطور 🔥', tag: 'EVO LVL 7', stats: 'معدل الإطلاق ++ | الضرر +', desc: 'تصميم قرمزي هجومي يضاعف سرعة الإطلاق والضرر لتمزيق الخصوم بسرعة.', tip: 'تدمير سريع للدروع', accent: '#f87171', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907193517.png' },
+                { name: 'Thompson - العملاق الرمادي (Cindered Colossus)', category: 'smg', catLabel: 'SMG مطور ⚡', tag: 'EVO LVL 7', stats: 'معدل الإطلاق ++ | الضرر +', desc: 'رشاش إيفو بمخزن كبير وسرعة إطلاق فائقة للمواجهات المتلاحمة.', tip: 'رش مستمر وقوي', accent: '#f59e0b', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907193907.png' },
+                { name: 'M1014 - تحطيم العقرب (Scorpio Shatter)', category: 'shotgun', catLabel: 'شوتقن مطور 💥', tag: 'EVO LVL 7', stats: 'معدل الإطلاق ++ | الضرر +', desc: 'ثاني شوتقن إيفو لـ M1014 بتصميم العقرب القرمزي وتأثير لدغة قاتل من قريب.', tip: 'انفجار شراري عند القضاء', accent: '#e11d48', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907194107.png' },
+                { name: 'GROZA - الانفجار اللوني (Bang! Popblaster)', category: 'ar', catLabel: 'AR مطور 🔥', tag: 'EVO LVL 7', stats: 'الضرر + | معدل الإطلاق ++', desc: 'سلاح دروب مطور بألوان نيون حيوية وإحصائيات سريعة جدًا تحسم أي قتال.', tip: 'هيمنة الدروب', accent: '#ec4899', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907194117.png' },
+                { name: 'MP40 - الموجة اللونية (Chromasonic)', category: 'smg', catLabel: 'SMG مطور ⚡', tag: 'EVO LVL 7', stats: 'معدل الإطلاق ++ | اختراق الدروع +', desc: 'ثاني سلاح إيفو لـ MP40 بإيقاعات نيون أرجوانية وقدرة خارقة على اختراق الدروع.', tip: 'اختراق الدروع في القريب', accent: '#a855f7', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907194207.png' },
+                { name: 'Woodpecker - الصياد المهيب (Majestic Prowler)', category: 'marksman', catLabel: 'ماركسمن مطور 🎯', tag: 'EVO LVL 7', stats: 'الضرر ++ | معدل الإطلاق +', desc: 'أول سلاح ماركسمن إيفو بتصميم النمر الذهبي المهيب ودقة هيدشوت خارقة من بعيد.', tip: 'وان تاب بعيد المدى', accent: '#facc15', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907194217.png' },
+                { name: 'PARAFAL - إعصار لور (Lore Cyclone)', category: 'ar', catLabel: 'AR مطور 🔥', tag: 'EVO LVL 7', stats: 'معدل الإطلاق ++ | اختراق الدروع +', desc: 'طاقة إعصار فيروزية ترفع سرعة الطلقات الثقيلة لتصبح فتاكة في المدى المتوسط.', tip: 'ثبات وسرعة عالية', accent: '#2dd4bf', img: 'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/907194517.png' }
+            ];
+
+            setupArsenalPanel({
+                items: evoWeapons,
+                gridId: 'evo-grid',
+                searchId: 'evo-search-input',
+                tabsSelector: '#evo-filter-tabs .filter-tab',
+                isEvo: true
+            });
+
+            const COLLAB_KIND_LABELS = {
+                all: 'الكل',
+                bundles: 'حزم وأزياء 👕',
+                weapons: 'أسلحة وجلو وال 🔫',
+                emotes: 'رقصات ومؤثرات 🕺',
+                gear: 'حقائب ومركبات ومرافقون 🎒'
+            };
+
+            const collaborations = [
+                {
+                    id: 'naruto',
+                    name: 'ناروتو شيبودن',
+                    enName: 'Naruto Shippuden',
+                    category: 'anime',
+                    catLabel: 'أنمي 🎌',
+                    tag: '2025 / 2026',
+                    accent: '#ff9800',
+                    coverId: 203050096,
+                    desc: 'أضخم تعاون أنمي في فري فاير؛ حوّل برمودا لقرية الورق والأكاتسوكي مع حزم الشخصيات وأسلحة النينجا والجوتسو.',
+                    items: [
+                        [710047022, 'حزمة ناروتو (Naruto Bundle)', 'bundles', 'حزمة أسطورية ⭐'],
+                        [710047023, 'حزمة ساسكي (Sasuke Bundle)', 'bundles', 'حزمة أسطورية ⭐'],
+                        [710047024, 'حزمة ساكورا (Sakura Bundle)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710047025, 'حزمة كاكاشي (Kakashi Bundle)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710047026, 'حزمة جيرايا (Jiraiya Bundle)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710055005, 'حزمة هيناتا (Hinata Bundle)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710050001, 'حزمة إيتاتشي (Itachi Bundle)', 'bundles', 'حزمة أسطورية ⭐'],
+                        [710050002, 'حزمة مادارا (Madara Bundle)', 'bundles', 'حزمة أسطورية ⭐'],
+                        [710050003, 'حزمة أوبيتو (Obito Ten Tails)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710050006, 'حزمة ميناتو (Minato Bundle)', 'bundles', 'حزمة أنمي 🎌'],
+                        [203050096, 'قبعة الهوكاجي (Hokage Hat)', 'bundles', 'ملابس 👕'],
+                        [211055004, 'قناع أنبو كاكاشي (ANBU Mask)', 'bundles', 'قناع 🎭'],
+                        [211047050, 'عصابة قرية الورق (Leaf Headband)', 'bundles', 'إكسسوار 🥷'],
+                        [907104744, 'M4A1 - ثيم ناروتو', 'weapons', 'سكن سلاح 🔫'],
+                        [907104743, 'Groza - ثيم ساسكي', 'weapons', 'سكن سلاح 🔫'],
+                        [907105001, 'MP40 - إرث الأوتشيها', 'weapons', 'سكن سلاح 🔫'],
+                        [907105004, 'AK47 - ثيم الأكاتسوكي', 'weapons', 'سكن سلاح 🔫'],
+                        [907105005, 'M60 - ثيم الأكاتسوكي', 'weapons', 'سكن سلاح 🔫'],
+                        [907104742, 'كاتانا سيف الأفعى (Snake Sword)', 'weapons', 'كاتانا ⚔️'],
+                        [907105007, 'خنجر كوناي ميناتو', 'weapons', 'سلاح أبيض 🗡️'],
+                        [907105006, 'سيف سمكة القرش (Samehada)', 'weapons', 'سلاح أبيض ⚔️'],
+                        [907105008, 'منجل هيدان ثلاثي الشفرات', 'weapons', 'منجل ⚔️'],
+                        [907104746, 'جدار ثلج صخرة الهوكاجي', 'weapons', 'جلو وال 🧊'],
+                        [907104747, 'جدار ثلج الشارينقان', 'weapons', 'جلو وال 🧊'],
+                        [907105010, 'جدار ثلج وادي النهاية', 'weapons', 'جلو وال 🧊'],
+                        [909047015, 'رقصة الراسينغان (Rasengan)', 'emotes', 'رقصة 🕺'],
+                        [909547001, 'سوبر إيموت استدعاء غامابونتا', 'emotes', 'سوبر إيموت 🔥'],
+                        [909550001, 'سوبر إيموت استدعاء سوسانو', 'emotes', 'سوبر إيموت 🔥'],
+                        [909050002, 'رقصة الإيدو تينسي (Reanimation)', 'emotes', 'رقصة 🕺'],
+                        [909050005, 'رقصة كرة النار (Fireball Jutsu)', 'emotes', 'رقصة 🕺'],
+                        [909050006, 'رقصة الرايجين الطائر', 'emotes', 'رقصة 🕺'],
+                        [909047019, 'رقصة استنساخ الظل', 'emotes', 'رقصة 🕺'],
+                        [909047018, 'ركضة النينجا (Ninja Run)', 'emotes', 'رقصة 🕺'],
+                        [911005001, 'نزول سوسانو إيتاتشي', 'gear', 'مظلة/طيران 🦅'],
+                        [904050001, 'حقيبة مروحة مادارا', 'gear', 'حقيبة 🎒'],
+                        [908047004, 'مونستر تراك كاكاشي', 'gear', 'مركبة 🚙'],
+                        [908050001, 'دراجة الأكاتسوكي', 'gear', 'مركبة 🏍️']
+                    ]
+                },
+                {
+                    id: 'jujutsu',
+                    name: 'جوجوتسو كايسن',
+                    enName: 'Jujutsu Kaisen',
+                    category: 'anime',
+                    catLabel: 'أنمي 🎌',
+                    tag: '2026',
+                    accent: '#ef4444',
+                    coverId: 203052000,
+                    desc: 'تعاون «Awaken the Curse» مع أزياء السحرة يوجي وغوجو وسكونا وميغومي ونوبارا وتقنيات اللعنة وتوسيع المجال.',
+                    items: [
+                        [710052001, 'حزمة يوجي إيتادوري (Yuji Bundle)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710052004, 'حزمة غوجو ساتورو (Gojo Bundle)', 'bundles', 'حزمة أسطورية ⭐'],
+                        [710052002, 'حزمة ريومن سكونا (Sukuna Bundle)', 'bundles', 'حزمة أسطورية ⭐'],
+                        [710052003, 'حزمة ميغومي فوشيغورو', 'bundles', 'حزمة أنمي 🎌'],
+                        [710052005, 'حزمة نوبارا كوغيساكي', 'bundles', 'حزمة أنمي 🎌'],
+                        [203052003, 'زي غوجو ساتورو (Gojo Top)', 'bundles', 'ملابس 👕'],
+                        [203052001, 'وشوم سكونا (Sukuna Tattoo)', 'bundles', 'ملابس 👕'],
+                        [203052005, 'رداء سكونا الأبيض', 'bundles', 'ملابس 👕'],
+                        [211052003, 'عصابة عيون غوجو (Blindfold)', 'bundles', 'قناع 🎭'],
+                        [907105201, 'Groza - يوجي إيتادوري', 'weapons', 'سكن سلاح 🔫'],
+                        [907105204, 'ساطور كينتو نانامي (Cleaver)', 'weapons', 'سلاح أبيض ⚔️'],
+                        [907105205, 'خنجر المسامير الملعونة', 'weapons', 'سلاح أبيض 🗡️'],
+                        [907105206, 'جدار ثلج جوجوتسو كايسن', 'weapons', 'جلو وال 🧊'],
+                        [909052002, 'رقصة التقنية العكسية: الأحمر', 'emotes', 'رقصة 🕺'],
+                        [909052003, 'رقصة دمية القش (Straw Doll)', 'emotes', 'رقصة 🕺'],
+                        [909052004, 'رقصة تقنية الظلال العشرة', 'emotes', 'رقصة 🕺'],
+                        [912052001, 'دخول اللوبي: الفراغ اللامحدود', 'emotes', 'دخول أسطوري ✨'],
+                        [912052002, 'دخول اللوبي: الضريح الخبيث', 'emotes', 'دخول أسطوري ✨'],
+                        [908052001, 'مونستر تراك جوجوتسو كايسن', 'gear', 'مركبة 🚙']
+                    ]
+                },
+                {
+                    id: 'demonslayer',
+                    name: 'قاتل الشياطين',
+                    enName: 'Demon Slayer',
+                    category: 'anime',
+                    catLabel: 'أنمي 🎌',
+                    tag: '2023',
+                    accent: '#22c55e',
+                    coverId: 203041042,
+                    desc: 'تعاون بصري رائع مع Kimetsu no Yaiba ضم حزم تانجيرو ونيزوكو وزينيتسو وإينوسكي وتينغن مع رقصات التنفس.',
+                    items: [
+                        [710041001, 'حزمة تانجيرو (Tanjiro Bundle)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710041002, 'حزمة نيزوكو (Nezuko Bundle)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710041003, 'حزمة إينوسكي (Inosuke Bundle)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710041004, 'حزمة زينيتسو (Zenitsu Bundle)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710041039, 'حزمة تينغن أوزوي (Tengen Bundle)', 'bundles', 'حزمة أنمي 🎌'],
+                        [203041042, 'رداء تانجيرو (Tanjiro Top)', 'bundles', 'ملابس 👕'],
+                        [203041043, 'كيمونو نيزوكو (Nezuko Kimono)', 'bundles', 'ملابس 👕'],
+                        [211041054, 'قناع الخنزير إينوسكي', 'bundles', 'قناع 🎭'],
+                        [211041051, 'قناع صانع السيوف هاغانيزوكا', 'bundles', 'قناع 🎭'],
+                        [907104140, 'جدار ثلج تانجيرو', 'weapons', 'جلو وال 🧊'],
+                        [909041001, 'رقصة تنفس البرق: وميض الرعد', 'emotes', 'رقصة 🕺'],
+                        [909041002, 'رقصة تنفس الماء: الدوامة', 'emotes', 'رقصة 🕺'],
+                        [909041003, 'رقصة تنفس الوحش: تقطيع إينوسكي', 'emotes', 'رقصة 🕺'],
+                        [912041002, 'دخول اللوبي: التدفق المستمر', 'emotes', 'دخول أسطوري ✨'],
+                        [904041008, 'حقيبة صندوق تانجيرو', 'gear', 'حقيبة 🎒'],
+                        [908041006, 'جيب زينيتسو (Jeep Zenitsu)', 'gear', 'مركبة 🚙']
+                    ]
+                },
+                {
+                    id: 'aot',
+                    name: 'هجوم العمالقة',
+                    enName: 'Attack on Titan',
+                    category: 'anime',
+                    catLabel: 'أنمي 🎌',
+                    tag: '2021',
+                    accent: '#dc2626',
+                    coverId: 203000743,
+                    desc: 'أحد أوائل تعاونات الأنمي الشهيرة في فري فاير؛ قدّم أزياء فيلق الاستطلاع وسكن العملاق المدرع وأسلحة M1014 و P90.',
+                    items: [
+                        [710026029, 'حزمة العملاق المدرع (Armored Titan)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710026030, 'حزمة فيلق الاستطلاع - شباب', 'bundles', 'حزمة أنمي 🎌'],
+                        [710026031, 'حزمة فيلق الاستطلاع - بنات', 'bundles', 'حزمة أنمي 🎌'],
+                        [203000743, 'سكن العملاق المدرع (Top)', 'bundles', 'ملابس 👕'],
+                        [203000749, 'زي فيلق الاستطلاع', 'bundles', 'ملابس 👕'],
+                        [907102105, 'M1014 - هجوم العمالقة', 'weapons', 'سكن شوتقن 🔫'],
+                        [907102106, 'P90 - هجوم العمالقة', 'weapons', 'سكن رشاش 🔫']
+                    ]
+                },
+                {
+                    id: 'opm',
+                    name: 'ون بانش مان',
+                    enName: 'One-Punch Man',
+                    category: 'anime',
+                    catLabel: 'أنمي 🎌',
+                    tag: '2021',
+                    accent: '#facc15',
+                    coverId: 203000967,
+                    desc: 'شراكة أسطورية مع سايتاما وجينوس جلبت سكن M1887 الأشهر في اللعبة، وبيجاما سايتاما ورقصة اللكمة الواحدة.',
+                    items: [
+                        [710000829, 'حزمة بدلة سايتاما (OPM Suit)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710000830, 'حزمة بيجاما سايتاما (Pajamas)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710000831, 'حزمة جينوس (Genos Suit)', 'bundles', 'حزمة أنمي 🎌'],
+                        [203000969, 'تيشيرت سايتاما الكلاسيكي', 'bundles', 'ملابس 👕'],
+                        [907102535, 'M1887 - ون بانش مان (الأشهر)', 'weapons', 'سكن شوتقن 🔥'],
+                        [907102534, 'M4A1 - جينوس (Genos)', 'weapons', 'سكن سلاح 🔫'],
+                        [907102542, 'جدار ثلج ون بانش مان', 'weapons', 'جلو وال 🧊'],
+                        [909000064, "رقصة أنا سايتاما (I'm Saitama!)", 'emotes', 'رقصة 🕺'],
+                        [904000147, 'حقيبة جينوس (Genos Backpack)', 'gear', 'حقيبة 🎒']
+                    ]
+                },
+                {
+                    id: 'bluelock',
+                    name: 'بلو لوك',
+                    enName: 'Blue Lock',
+                    category: 'anime',
+                    catLabel: 'أنمي 🎌',
+                    tag: '2024 / 2026',
+                    accent: '#38bdf8',
+                    coverId: 203046060,
+                    desc: 'تعاون أنمي كرة القدم مع إيساغي وناغي بقمصان الفريق Z وTeam White وأسلحة FAMAS و Vector ورقصات المراوغة.',
+                    items: [
+                        [710046033, 'حزمة إيساغي الفريق Z', 'bundles', 'حزمة أنمي 🎌'],
+                        [710046034, 'حزمة ناغي الفريق V', 'bundles', 'حزمة أنمي 🎌'],
+                        [710046036, 'حزمة إيساغي الفريق الأبيض', 'bundles', 'حزمة أسطورية ⭐'],
+                        [710046037, 'حزمة ناغي الفريق الأبيض', 'bundles', 'حزمة أسطورية ⭐'],
+                        [710046035, 'حزمة بدلة BLUE LOCK', 'bundles', 'حزمة أنمي 🎌'],
+                        [907104652, 'FAMAS - بلو لوك', 'weapons', 'سكن سلاح 🔫'],
+                        [907104653, 'Vector - بلو لوك', 'weapons', 'سكن سلاح 🔫'],
+                        [907104654, 'جدار ثلج BLUE LOCK', 'weapons', 'جلو وال 🧊'],
+                        [909046015, 'رقصة الإدراك المكاني لإيساغي', 'emotes', 'رقصة 🕺'],
+                        [909046016, 'رقصة ترويض الكرة لناغي', 'emotes', 'رقصة 🕺'],
+                        [908046009, 'دراجة نارية BLUE LOCK', 'gear', 'مركبة 🏍️']
+                    ]
+                },
+                {
+                    id: 'gintama',
+                    name: 'غينتاما',
+                    enName: 'Gintama',
+                    category: 'anime',
+                    catLabel: 'أنمي 🎌',
+                    tag: '2026',
+                    accent: '#38bdf8',
+                    coverId: 203053000,
+                    desc: 'تعاون كوميدي مميز مع أنمي Gintama جلب حزم غينتوكي ساكاتا وكاغورا ونظارات شينباتشي ودراجة غينتوكي ومظلة ساداهارو.',
+                    items: [
+                        [710053001, 'حزمة غينتوكي ساكاتا (Gintoki)', 'bundles', 'حزمة أسطورية ⭐'],
+                        [710053002, 'حزمة كاغورا (Kagura Bundle)', 'bundles', 'حزمة أنمي 🎌'],
+                        [710053004, 'حزمة كاغورا 3-Z', 'bundles', 'حزمة أنمي 🎌'],
+                        [211053006, 'نظارات شينباتشي', 'bundles', 'إكسسوار 👓'],
+                        [907105345, 'Winchester - كاغورا', 'weapons', 'سكن سلاح 🔫'],
+                        [908053010, 'دراجة سكوتر غينتوكي', 'gear', 'مركبة 🛵'],
+                        [905053003, 'مظلة ساداهارو (Sadaharu)', 'gear', 'مظلة 🪂']
+                    ]
+                },
+                {
+                    id: 'digimon',
+                    name: 'أبطال الديجيتال',
+                    enName: 'Digimon Adventure',
+                    category: 'anime',
+                    catLabel: 'أنمي 🎌',
+                    tag: '2025 / 2026',
+                    accent: '#fb923c',
+                    coverId: 1300000127,
+                    desc: 'نوستالجيا أنمي Digimon Adventure داخل برمودا مع المرافق أغومون، حقيبة جهاز الديجيفايس، وأسلحة غريمون وغارورومون.',
+                    items: [
+                        [1300000127, 'المرافق أغومون (Agumon Pet)', 'gear', 'مرافق 🦖'],
+                        [203051059, 'تيشيرت وور غريمون', 'bundles', 'ملابس 👕'],
+                        [211051045, 'قبعة تاكيرو وباتامون', 'bundles', 'قبعة 🧢'],
+                        [907105157, 'Bizon - قوة ميتال غريمون', 'weapons', 'سكن سلاح 🔫'],
+                        [907105158, 'M590 - قوة ميتال غارورومون', 'weapons', 'سكن شوتقن 🔫'],
+                        [904051012, 'حقيبة جهاز الديجيفايس (Digivice)', 'gear', 'حقيبة 🎒'],
+                        [904051013, 'حقيبة غابومون (Gabumon)', 'gear', 'حقيبة 🎒'],
+                        [908051012, 'دراجة ميتال غارورومون', 'gear', 'مركبة 🏍️']
+                    ]
+                },
+                {
+                    id: 'nailoong',
+                    name: 'نايلونغ',
+                    enName: 'Nailoong',
+                    category: 'anime',
+                    catLabel: 'أنمي 🎌',
+                    tag: '2025',
+                    accent: '#fde047',
+                    coverId: 203049033,
+                    desc: 'تعاون مرح ولطيف مع شخصية الرسوم المتحركة الشهيرة Nailoong؛ بدلات صفراء، رقصات، وجدار ثلج راقص.',
+                    items: [
+                        [203049033, 'زي نايلونغ الكامل (Nailoong)', 'bundles', 'ملابس 👕'],
+                        [203049034, 'تيشيرت نايلونغ', 'bundles', 'ملابس 👕'],
+                        [907104950, 'جدار ثلج نايلونغ الراقص', 'weapons', 'جلو وال 🧊'],
+                        [909049001, 'رقصة وقت نايلونغ (Nailoong Time!)', 'emotes', 'رقصة 🕺'],
+                        [904049001, 'حقيبة نايلونغ', 'gear', 'حقيبة 🎒'],
+                        [906049001, 'لوح تزلج إيقاع نايلونغ', 'gear', 'تزلج 🛹']
+                    ]
+                },
+                {
+                    id: 'moneyheist',
+                    name: 'لا كاسا دي بابيل',
+                    enName: 'Money Heist • Plan Bermuda',
+                    category: 'series',
+                    catLabel: 'مسلسلات وأفلام 🎬',
+                    tag: '2020 / 2021',
+                    accent: '#ef4444',
+                    coverId: 203000820,
+                    desc: 'تعاون مسلسل نتفليكس الشهير La Casa de Papel بحدثَي Plan Bermuda و Red Robster؛ البدلات الحمراء، الخزنة ورقصة الأموال.',
+                    items: [
+                        [710000754, 'حزمة البدلة الحمراء (Plan Bermuda)', 'bundles', 'حزمة مسلسل 🎭'],
+                        [710000806, 'حزمة الشارع - شباب (Bermuda Street)', 'bundles', 'حزمة مسلسل 🎭'],
+                        [710000807, 'حزمة الشارع - بنات (Bermuda Street)', 'bundles', 'حزمة مسلسل 🎭'],
+                        [710000808, 'حزمة شينوبي السطو (Shinobi)', 'bundles', 'حزمة مسلسل 🎭'],
+                        [710000809, 'حزمة كونويتشي السطو (Kunoichi)', 'bundles', 'حزمة مسلسل 🎭'],
+                        [710031004, 'حزمة اللص الأحمر (Red Robster)', 'bundles', 'حزمة مسلسل 🎭'],
+                        [907002322, 'P90 - أمطار المال (Make it Rain)', 'weapons', 'سكن سلاح 🔫'],
+                        [907002323, 'AN94 - خطة برمودا', 'weapons', 'سكن سلاح 🔫'],
+                        [907103140, 'Woodpecker - اللص الأحمر', 'weapons', 'سكن سلاح 🔫'],
+                        [907103141, 'Vector - اللص الأحمر', 'weapons', 'سكن سلاح 🔫'],
+                        [907102328, 'جدار ثلج خطة برمودا', 'weapons', 'جلو وال 🧊'],
+                        [909000056, 'رقصة رمي النقود (Make It Rain)', 'emotes', 'رقصة شهيرة 💵'],
+                        [904031015, "حقيبة كيس النقود (Bag O' Cash)", 'gear', 'حقيبة 🎒'],
+                        [904000123, 'حقيبة خطة برمودا', 'gear', 'حقيبة 🎒'],
+                        [908000025, 'شاحنة السطو (Plan Bermuda)', 'gear', 'مركبة 🛻']
+                    ]
+                },
+                {
+                    id: 'spiderman',
+                    name: 'سبايدرمان',
+                    enName: 'Spider-Man: Across the Spider-Verse',
+                    category: 'series',
+                    catLabel: 'مسلسلات وأفلام 🎬',
+                    tag: '2023',
+                    accent: '#f43f5e',
+                    coverId: 904040009,
+                    desc: 'تعاون سينمائي مع فيلم Spider-Verse جلب حقيبة ومظلة العنكبوت وأطوار القفز الحر.',
+                    items: [
+                        [904040009, 'حقيبة Spider-Verse', 'gear', 'حقيبة 🎒'],
+                        [905040004, 'مظلة Spider-Verse', 'gear', 'مظلة 🪂']
+                    ]
+                },
+                {
+                    id: 'venom',
+                    name: 'فينوم',
+                    enName: 'Venom',
+                    category: 'series',
+                    catLabel: 'مسلسلات وأفلام 🎬',
+                    tag: '2021',
+                    accent: '#a855f7',
+                    coverId: 203000466,
+                    desc: 'تعاون مع فيلم سوني Venom: Let There Be Carnage؛ أزياء الكائن الفضائي وأسلحة M4A1 و MP40 ودراجة فينوم.',
+                    items: [
+                        [710000344, 'حزمة لمسة فينوم (Venom Touch)', 'bundles', 'حزمة فيلم 🎬'],
+                        [710026041, 'حزمة جندي فينوم (Venom Soldier)', 'bundles', 'حزمة فيلم 🎬'],
+                        [710030049, 'حزمة الشارع We Are Venom', 'bundles', 'حزمة فيلم 🎬'],
+                        [907102615, 'M4A1 - فينوم (Venom Netherworld)', 'weapons', 'سكن سلاح 🔫'],
+                        [907101906, 'MP40 - كارنيج (Carnival Carnage)', 'weapons', 'سكن سلاح 🔫'],
+                        [907103748, 'ساطور قاطع فينوم (Venom Slicer)', 'weapons', 'سلاح أبيض ⚔️'],
+                        [908030001, 'دراجة فينوم النارية', 'gear', 'مركبة 🏍️'],
+                        [904030011, 'حقيبة فينوم', 'gear', 'حقيبة 🎒']
+                    ]
+                },
+                {
+                    id: 'assassin',
+                    name: 'أساسنز كريد',
+                    enName: "Assassin's Creed",
+                    category: 'games',
+                    catLabel: 'ألعاب 🎮',
+                    tag: '2022',
+                    accent: '#cbd5e1',
+                    coverId: 203000657,
+                    desc: 'تعاون مع Ubisoft جلب أزياء إيزيو وأخوية الأساسنز مع أسلحة SCAR و Forsaken Creed.',
+                    items: [
+                        [710032005, 'حزمة إيزيو أوديتوري (Ezio Auditore)', 'bundles', 'حزمة لعبة 🎮'],
+                        [710032003, 'حزمة الأخوية المنتقمة', 'bundles', 'حزمة لعبة 🎮'],
+                        [710032004, 'حزمة الأخوية المنسية', 'bundles', 'حزمة لعبة 🎮'],
+                        [710000504, 'حزمة تانغ الأساسن (Tang)', 'bundles', 'حزمة لعبة 🎮'],
+                        [907101703, 'SCAR - الأساسن الشبح', 'weapons', 'سكن سلاح 🔫'],
+                        [907102104, 'Gatling - عقيدة الأساسن', 'weapons', 'سكن سلاح 🔫'],
+                        [907102103, 'مقلاة عقيدة الأساسن (Pan)', 'weapons', 'سلاح أبيض 🍳']
+                    ]
+                },
+                {
+                    id: 'sfv',
+                    name: 'ستريت فايتر 5',
+                    enName: 'Street Fighter V',
+                    category: 'games',
+                    catLabel: 'ألعاب 🎮',
+                    tag: '2021',
+                    accent: '#38bdf8',
+                    coverId: 203001093,
+                    desc: 'تعاون كلاسيكي مع Capcom قدّم أزياء ريو وتشون لي، رقصة هادوكين، وجدران ثلج القتال.',
+                    items: [
+                        [710028019, 'حزمة ريو (Ryu Bundle)', 'bundles', 'حزمة لعبة 🎮'],
+                        [710028018, 'حزمة تشون لي (Chun-Li Bundle)', 'bundles', 'حزمة لعبة 🎮'],
+                        [907102832, 'مقلاة ستريت فايتر', 'weapons', 'سلاح أبيض 🍳'],
+                        [907102841, 'جدار ثلج ريو (Ryu)', 'weapons', 'جلو وال 🧊'],
+                        [907102842, 'جدار ثلج تشون لي (Chun-Li)', 'weapons', 'جلو وال 🧊'],
+                        [909000089, 'رقصة هادوكين (Hadouken!)', 'emotes', 'رقصة أسطورية 🔥'],
+                        [908028009, 'سيارة ستريت فايتر الرياضية', 'gear', 'مركبة 🏎️'],
+                        [904028007, 'حقيبة ريو (Backpack Ryu)', 'gear', 'حقيبة 🎒']
+                    ]
+                },
+                {
+                    id: 'dmc',
+                    name: 'ديفل ماي كراي 5',
+                    enName: 'Devil May Cry 5',
+                    category: 'games',
+                    catLabel: 'ألعاب 🎮',
+                    tag: '2023',
+                    accent: '#e11d48',
+                    coverId: 203038051,
+                    desc: 'تعاون أكشن مع لعبة DMC5 أضاف أزياء صيادي الشياطين دانتي ونيرو.',
+                    items: [
+                        [710038001, 'حزمة الصياد دانتي (Hunter Dante)', 'bundles', 'حزمة أسطورية ⭐'],
+                        [710038002, 'حزمة الصياد نيرو (Hunter Nero)', 'bundles', 'حزمة لعبة 🎮'],
+                        [203038051, 'معطف دانتي (Dante Top)', 'bundles', 'ملابس 👕'],
+                        [203038052, 'معطف نيرو (Nero Top)', 'bundles', 'ملابس 👕']
+                    ]
+                },
+                {
+                    id: 'ragnarok',
+                    name: 'راغناروك أونلاين',
+                    enName: 'Ragnarok Online',
+                    category: 'games',
+                    catLabel: 'ألعاب 🎮',
+                    tag: '2020',
+                    accent: '#f472b6',
+                    coverId: 211000527,
+                    desc: 'تعاون مبكر مع لعبة MMORPG الشهيرة جلب المرافق Poring وقبعات البورينغ المميزة.',
+                    items: [
+                        [1300000071, 'المرافق بورينغ (Poring Pet)', 'gear', 'مرافق 🌸'],
+                        [211000527, 'قبعة بورينغ - شباب', 'bundles', 'قبعة 🧢'],
+                        [211000528, 'قبعة بورينغ - بنات', 'bundles', 'قبعة 🧢']
+                    ]
+                },
+                {
+                    id: 'bts',
+                    name: 'بانقتان / بان تان',
+                    enName: 'BTS • Gen FF',
+                    category: 'music',
+                    catLabel: 'فرق ومشاهير 🎤',
+                    tag: '2022',
+                    accent: '#c084fc',
+                    coverId: 710033056,
+                    desc: 'أكبر تعاون موسيقي مع فرقة BTS الكورية؛ قدّم 7 حزم حصرية صممها أعضاء الفرقة أنفسهم.',
+                    items: [
+                        [710033056, 'حزمة BTS رقم 1 (Gen FF Bundle 1)', 'bundles', 'تصميم الأعضاء 💜'],
+                        [710033057, 'حزمة BTS رقم 2 (Gen FF Bundle 2)', 'bundles', 'تصميم الأعضاء 💜'],
+                        [710033058, 'حزمة BTS رقم 3 (Gen FF Bundle 3)', 'bundles', 'تصميم الأعضاء 💜'],
+                        [710033059, 'حزمة BTS رقم 4 (Gen FF Bundle 4)', 'bundles', 'تصميم الأعضاء 💜'],
+                        [710033060, 'حزمة BTS رقم 5 (Gen FF Bundle 5)', 'bundles', 'تصميم الأعضاء 💜'],
+                        [710033061, 'حزمة BTS رقم 6 (Gen FF Bundle 6)', 'bundles', 'تصميم الأعضاء 💜'],
+                        [710033062, 'حزمة BTS رقم 7 (Gen FF Bundle 7)', 'bundles', 'تصميم الأعضاء 💜']
+                    ]
+                },
+                {
+                    id: 'cr7',
+                    name: 'كريستيانو رونالدو',
+                    enName: 'CR7 • Operation Chrono',
+                    category: 'music',
+                    catLabel: 'فرق ومشاهير 🎤',
+                    tag: '2020',
+                    accent: '#60a5fa',
+                    coverId: 102000024,
+                    desc: 'التعاون التاريخي مع النجم البرتغالي CR7 وإطلاق شخصية كرونو وأسلحة ومركبات Cyber Bounty.',
+                    items: [
+                        [102000024, 'شخصية كرونو (Chrono / CR7)', 'bundles', 'شخصية أسطورية ⭐'],
+                        [710000821, 'حزمة صياد المكافآت السيبري', 'bundles', 'حزمة CR7 ⚽'],
+                        [710000822, 'حزمة مطارد المكافآت السيبري', 'bundles', 'حزمة CR7 ⚽'],
+                        [710000860, 'حزمة الهداف كرونو (Top Scorer)', 'bundles', 'حزمة CR7 ⚽'],
+                        [907102524, 'AUG - سايبر باونتي هنتر', 'weapons', 'سكن سلاح 🔫'],
+                        [907102525, 'MP5 - سايبر باونتي هنتر', 'weapons', 'سكن سلاح 🔫'],
+                        [907102526, 'كاتانا سايبر باونتي هنتر', 'weapons', 'كاتانا ⚔️'],
+                        [908000031, 'مونستر تراك CR7', 'gear', 'مركبة 🚙'],
+                        [908000032, 'دراجة نارية CR7', 'gear', 'مركبة 🏍️'],
+                        [904000143, 'حقيبة كرونو', 'gear', 'حقيبة 🎒']
+                    ]
+                },
+                {
+                    id: 'alok',
+                    name: 'دي جي ألوك',
+                    enName: 'DJ Alok',
+                    category: 'music',
+                    catLabel: 'فرق ومشاهير 🎤',
+                    tag: '2019',
+                    accent: '#fb923c',
+                    coverId: 102000015,
+                    desc: 'الشراكة الأيقونية مع DJ Alok التي أطلقت الشخصية الأشهر في فري فاير ونسختها المطورة وحزمها.',
+                    items: [
+                        [102000015, 'شخصية ألوك (Alok)', 'bundles', 'شخصية أيقونية 🎧'],
+                        [102000043, 'شخصية ألوك المطور (Awakened)', 'bundles', 'شخصية مطورة 🔥'],
+                        [710000442, 'حزمة ألوك الفاخرة (Deluxe)', 'bundles', 'حزمة 👕'],
+                        [710040041, 'حزمة أنغام ألوك (Beat Threads)', 'bundles', 'حزمة 👕'],
+                        [211000695, 'نظارات ألوك الشهيرة', 'bundles', 'نظارات 🕶️']
+                    ]
+                },
+                {
+                    id: 'bieber',
+                    name: 'جاستن بيبر',
+                    enName: 'Justin Bieber • J.Biebs',
+                    category: 'music',
+                    catLabel: 'فرق ومشاهير 🎤',
+                    tag: '2022',
+                    accent: '#a855f7',
+                    coverId: 102000038,
+                    desc: 'احتفالية الذكرى الخامسة مع النجم العالمي جاستن بيبر وإطلاق شخصية J.Biebs القابلة للعب.',
+                    items: [
+                        [102000038, 'شخصية جاستن بيبر (J.Biebs)', 'bundles', 'شخصية 🎤'],
+                        [710035001, 'حزمة إنديجو الخاصة (Indigo Special)', 'bundles', 'حزمة 👕'],
+                        [710035002, 'حزمة إنديجو الفاخرة (Indigo Deluxe)', 'bundles', 'حزمة 👕']
+                    ]
+                },
+                {
+                    id: 'kshmr',
+                    name: 'كشمير (K)',
+                    enName: 'KSHMR • Captain Booyah',
+                    category: 'music',
+                    catLabel: 'فرق ومشاهير 🎤',
+                    tag: '2020',
+                    accent: '#f59e0b',
+                    coverId: 102000022,
+                    desc: 'شراكة Booyah Day مع المنتج العالمي KSHMR لشخصية البروفيسور K ورقصة Captain Booyah.',
+                    items: [
+                        [102000022, 'شخصية البروفيسور كيه (K)', 'bundles', 'شخصية أسطورية 🔥'],
+                        [909000058, 'رقصة Captain Booyah', 'emotes', 'رقصة 🕺']
+                    ]
+                },
+                {
+                    id: 'mclaren',
+                    name: 'ماكلارين',
+                    enName: 'McLaren Racing',
+                    category: 'brands',
+                    catLabel: 'سيارات وماركات 🏎️',
+                    tag: '2021',
+                    accent: '#ff6f00',
+                    coverId: 203001096,
+                    desc: 'شراكة سباقات الفخامة مع شركة McLaren لإطلاق أربع نسخ من السيارة الخارقة McLaren P1™ وبدلات السباق.',
+                    items: [
+                        [908028001, 'McLaren P1™ - الشرارة الذهبية', 'gear', 'سيارة أسطورية 🏎️'],
+                        [908028002, 'McLaren P1™ - كيانوس', 'gear', 'سيارة خارقة 🏎️'],
+                        [908028003, 'McLaren P1™ - هيليوس', 'gear', 'سيارة خارقة 🏎️'],
+                        [908028004, 'McLaren P1™ - مانتيس', 'gear', 'سيارة خارقة 🏎️'],
+                        [908028010, 'مونستر تراك McLaren Racing', 'gear', 'مركبة 🚙'],
+                        [710028020, 'حزمة بدلة سباق ماكلارين', 'bundles', 'حزمة سباق 🏁'],
+                        [904028008, 'حقيبة سباق ماكلارين', 'gear', 'حقيبة 🎒']
+                    ]
+                },
+                {
+                    id: 'lamborghini',
+                    name: 'لامبورغيني',
+                    enName: 'Lamborghini',
+                    category: 'brands',
+                    catLabel: 'سيارات وماركات 🏎️',
+                    tag: '2023',
+                    accent: '#eab308',
+                    coverId: 907104214,
+                    desc: 'شراكة السيارات الإيطالية الفاخرة Lamborghini مع جدار الدرع الذهبي ودخول الانجراف ورقصة القيادة.',
+                    items: [
+                        [907104214, 'جدار ثلج درع لامبورغيني', 'weapons', 'جلو وال 🧊'],
+                        [909042012, 'رقصة قيادة لامبورغيني (Ride)', 'emotes', 'رقصة 🕺'],
+                        [912042002, 'دخول اللوبي: انجراف لامبورغيني', 'emotes', 'دخول أسطوري ✨']
+                    ]
+                }
+            ];
+
+            (function setupCollaborationsShowcase() {
+                const container = document.getElementById('collabs-container');
+                const iconsGrid = document.getElementById('collab-icons-grid');
+                const filterTabsWrap = document.getElementById('collab-filter-tabs');
+                const filterTabs = filterTabsWrap.querySelectorAll('.filter-tab');
+                const searchInput = document.getElementById('collab-search-input');
+                const detailView = document.getElementById('collab-detail-view');
+                const heroBanner = document.getElementById('collab-hero-banner');
+                const subtabsWrap = document.getElementById('collab-subtabs');
+                const itemsGrid = document.getElementById('collab-items-grid');
+
+                let activeCategory = 'all';
+                let activeCollabId = null;
+                let activeSubKind = 'all';
+
+                const cdnIcon = (id) => `https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/${id}.png`;
+
+                function renderIconsGrid() {
+                    const query = searchInput.value.trim().toLowerCase();
+                    const list = collaborations.filter((c) => {
+                        const matchCat = activeCategory === 'all' || c.category === activeCategory;
+                        const matchSearch =
+                            !query ||
+                            c.name.toLowerCase().includes(query) ||
+                            c.enName.toLowerCase().includes(query) ||
+                            c.desc.toLowerCase().includes(query) ||
+                            c.items.some(([, itemName]) => itemName.toLowerCase().includes(query));
+                        return matchCat && matchSearch;
+                    });
+
+                    if (list.length === 0) {
+                        iconsGrid.innerHTML = '<div class="empty-state">لا يوجد تعاون مطابق للبحث.</div>';
+                        return;
+                    }
+
+                    iconsGrid.innerHTML = list
+                        .map((c) => {
+                            const fallbackSrc = buildWeaponFallback(c.enName, c.accent);
+                            return `<div class="collab-icon-tile" style="--evo-accent: ${c.accent};" data-collab-id="${c.id}" role="button" tabindex="0">
+                                <div class="weapon-meta" style="width:100%;">
+                                    <span class="cat-pill">${c.catLabel}</span>
+                                    <span class="evo-lvl-badge">${c.tag}</span>
+                                </div>
+                                <div class="collab-emblem">
+                                    <img
+                                        src="${cdnIcon(c.coverId)}"
+                                        alt="${c.name}"
+                                        referrerpolicy="no-referrer"
+                                        data-fallback="${fallbackSrc}"
+                                        onerror="if(!this.dataset.failed){this.dataset.failed='1';this.src=this.dataset.fallback;}"
+                                    >
+                                </div>
+                                <div style="width:100%;">
+                                    <h2 class="collab-tile-name">${c.name}</h2>
+                                    <p class="collab-tile-sub">${c.enName}</p>
+                                    <div class="collab-tile-cta">عرض الحزم والسكنات ←</div>
+                                </div>
+                            </div>`;
+                        })
+                        .join('');
+
+                    iconsGrid.querySelectorAll('.collab-icon-tile').forEach((tile) => {
+                        const open = () => openCollab(tile.dataset.collabId);
+                        tile.addEventListener('click', open);
+                        tile.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                open();
+                            }
+                        });
+                    });
+                }
+
+                function openCollab(collabId) {
+                    const collab = collaborations.find((c) => c.id === collabId);
+                    if (!collab) return;
+                    activeCollabId = collabId;
+                    activeSubKind = 'all';
+                    searchInput.value = '';
+                    searchInput.placeholder = `ابحث داخل ${collab.name}...`;
+
+                    filterTabsWrap.style.display = 'none';
+                    iconsGrid.style.display = 'none';
+                    detailView.classList.add('open');
+
+                    const fallbackSrc = buildWeaponFallback(collab.enName, collab.accent);
+                    heroBanner.style.setProperty('--evo-accent', collab.accent);
+                    heroBanner.innerHTML = `
+                        <div class="collab-hero-info">
+                            <div class="collab-hero-thumb">
+                                <img
+                                    src="${cdnIcon(collab.coverId)}"
+                                    alt="${collab.name}"
+                                    referrerpolicy="no-referrer"
+                                    data-fallback="${fallbackSrc}"
+                                    onerror="if(!this.dataset.failed){this.dataset.failed='1';this.src=this.dataset.fallback;}"
+                                >
+                            </div>
+                            <div class="collab-hero-text">
+                                <div class="weapon-meta">
+                                    <span class="cat-pill">${collab.catLabel}</span>
+                                    <span class="evo-lvl-badge">${collab.tag}</span>
+                                </div>
+                                <h2>${collab.name} (${collab.enName})</h2>
+                                <p>${collab.desc}</p>
+                            </div>
+                        </div>
+                        <button type="button" id="collab-back-btn" class="collab-back-btn">→ العودة لكل التعاونات</button>
+                    `;
+
+                    document.getElementById('collab-back-btn').addEventListener('click', closeCollabDetail);
+
+                    const availableKinds = ['all', ...['bundles', 'weapons', 'emotes', 'gear'].filter((k) => collab.items.some((it) => it[2] === k))];
+                    if (availableKinds.length > 2) {
+                        subtabsWrap.style.display = 'flex';
+                        subtabsWrap.innerHTML = availableKinds
+                            .map((k) => `<button type="button" class="filter-tab${k === 'all' ? ' active' : ''}" data-kind="${k}">${COLLAB_KIND_LABELS[k]}</button>`)
+                            .join('');
+                        subtabsWrap.querySelectorAll('.filter-tab').forEach((btn) => {
+                            btn.addEventListener('click', () => {
+                                subtabsWrap.querySelectorAll('.filter-tab').forEach((b) => b.classList.remove('active'));
+                                btn.classList.add('active');
+                                activeSubKind = btn.dataset.kind;
+                                renderCollabItems(collab);
+                            });
+                        });
+                    } else {
+                        subtabsWrap.style.display = 'none';
+                        subtabsWrap.innerHTML = '';
+                    }
+
+                    renderCollabItems(collab);
+                    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+
+                function renderCollabItems(collab) {
+                    const query = searchInput.value.trim().toLowerCase();
+                    const filtered = collab.items.filter(([, name, kind, tag]) => {
+                        const matchKind = activeSubKind === 'all' || kind === activeSubKind;
+                        const matchQuery = !query || name.toLowerCase().includes(query) || tag.toLowerCase().includes(query);
+                        return matchKind && matchQuery;
+                    });
+
+                    if (filtered.length === 0) {
+                        itemsGrid.innerHTML = '<div class="empty-state">لا يوجد عنصر مطابق للبحث.</div>';
+                        return;
+                    }
+
+                    itemsGrid.innerHTML = filtered
+                        .map(([itemId, name, kind, tag], idx) => {
+                            const fallbackSrc = buildWeaponFallback(name, collab.accent);
+                            return `<div class="emote-card" style="--evo-accent: ${collab.accent};" data-item-idx="${idx}">
+                                <div class="emote-img-box">
+                                    <img
+                                        src="${cdnIcon(itemId)}"
+                                        alt="${escapeHtml(name)}"
+                                        loading="lazy"
+                                        referrerpolicy="no-referrer"
+                                        data-fallback="${fallbackSrc}"
+                                        onerror="if(!this.dataset.failed){this.dataset.failed='1';this.src=this.dataset.fallback;}"
+                                    >
+                                </div>
+                                <div class="weapon-meta" style="width:100%;margin-bottom:4px;">
+                                    <span class="evo-lvl-badge">${escapeHtml(tag)}</span>
+                                </div>
+                                <div class="emote-name">${escapeHtml(name)}</div>
+                                <div class="emote-id">${COLLAB_KIND_LABELS[kind]}</div>
+                            </div>`;
+                        })
+                        .join('');
+
+                    itemsGrid.querySelectorAll('.emote-card').forEach((card) => {
+                        card.addEventListener('click', () => {
+                            const entry = filtered[Number(card.dataset.itemIdx)];
+                            if (!entry) return;
+                            const [itemId, name, kind, tag] = entry;
+                            openItemModal({
+                                title: name,
+                                img: cdnIcon(itemId),
+                                fallback: buildWeaponFallback(name, collab.accent),
+                                accent: collab.accent,
+                                badges: `<span class="cat-pill">${collab.name}</span><span class="evo-lvl-badge">${escapeHtml(tag)}</span>`,
+                                stats: `${COLLAB_KIND_LABELS[kind]} • ID: ${itemId}`,
+                                desc: `عنصر رسمي من تعاون ${collab.name} (${collab.enName}) داخل فري فاير (${collab.tag}).`,
+                                copyValue: `${name} (${collab.enName}) - ID: ${itemId}`,
+                                copyLabel: '📋 نسخ اسم وآيدي العنصر'
+                            });
+                        });
+                    });
+                }
+
+                function closeCollabDetail() {
+                    activeCollabId = null;
+                    activeSubKind = 'all';
+                    searchInput.value = '';
+                    searchInput.placeholder = 'ابحث عن أنمي، مسلسل، أو سكن...';
+                    detailView.classList.remove('open');
+                    filterTabsWrap.style.display = 'flex';
+                    iconsGrid.style.display = 'grid';
+                    renderIconsGrid();
+                }
+
+                renderIconsGrid();
+                searchInput.addEventListener('input', () => {
+                    if (activeCollabId) {
+                        const activeCollab = collaborations.find((c) => c.id === activeCollabId);
+                        if (activeCollab) renderCollabItems(activeCollab);
+                    } else {
+                        renderIconsGrid();
+                    }
+                });
+
+                filterTabs.forEach((tab) => {
+                    tab.addEventListener('click', () => {
+                        filterTabs.forEach((t) => t.classList.remove('active'));
+                        tab.classList.add('active');
+                        activeCategory = tab.dataset.category;
+                        renderIconsGrid();
+                    });
+                });
+            })();
+
+            // All Free Fire Emotes (470 official emotes from emotes.js)
+            const EMOTE_RARE_META = {
+                RED: { label: 'ميثيك 🔥', color: '#ef4444' },
+                ORANGE: { label: 'أسطوري ⭐', color: '#ff9800' },
+                PURPLE: { label: 'بنفسجي 💎', color: '#c084fc' },
+                BLUE: { label: 'أزرق ⚡', color: '#38bdf8' },
+                GREEN: { label: 'كلاسيكي 🟢', color: '#22c55e' }
+            };
+
+            const emotesList = Array.isArray(window.FF_EMOTES) ? window.FF_EMOTES : [];
+            const emotesGrid = document.getElementById('emotes-grid');
+            const emoteSearchInput = document.getElementById('emote-search-input');
+            const emoteTabs = document.querySelectorAll('#emote-filter-tabs .filter-tab');
+            const emotesLoadMore = document.getElementById('emotes-load-more');
+
+            let currentEmoteRare = 'all';
+            let filteredEmotes = emotesList;
+            let emoteVisibleLimit = 60;
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+            }
+
+            function buildEmoteCard(item) {
+                const [id, name, rare, tag] = item;
+                const safeName = escapeHtml(name);
+                const meta = EMOTE_RARE_META[rare] || EMOTE_RARE_META.GREEN;
+                const fallbackSrc = buildWeaponFallback(name, meta.color);
+                const imgSrc = `https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/${id}.png`;
+                const tagBadge = tag ? `<span class="cat-pill">${escapeHtml(tag)}</span>` : '';
+
+                return `<div class="emote-card" style="--evo-accent: ${meta.color};" data-emote-id="${id}">
+                    <div class="emote-img-box">
+                        <img
+                            src="${imgSrc}"
+                            alt="${safeName}"
+                            loading="lazy"
+                            referrerpolicy="no-referrer"
+                            data-fallback="${fallbackSrc}"
+                            onerror="if(!this.dataset.failed){this.dataset.failed='1';this.src=this.dataset.fallback;}"
+                        >
+                    </div>
+                    <div class="weapon-meta">
+                        <span class="evo-lvl-badge">${meta.label}</span>
+                        ${tagBadge}
+                    </div>
+                    <h3 class="emote-name">${safeName}</h3>
+                    <span class="emote-id">ID: ${id}</span>
+                </div>`;
+            }
+
+            function renderEmotes() {
+                const query = emoteSearchInput.value.trim().toLowerCase();
+                filteredEmotes = emotesList.filter(([id, name, rare, tag]) => {
+                    const matchesRare = currentEmoteRare === 'all' || rare === currentEmoteRare;
+                    const matchesQuery =
+                        !query ||
+                        name.toLowerCase().includes(query) ||
+                        String(id).includes(query) ||
+                        (tag && tag.toLowerCase().includes(query));
+                    return matchesRare && matchesQuery;
+                });
+
+                if (filteredEmotes.length === 0) {
+                    emotesGrid.innerHTML = '<div class="empty-state">لا توجد رقصة مطابقة للبحث.</div>';
+                    emotesLoadMore.innerHTML = '';
+                    return;
+                }
+
+                const slice = filteredEmotes.slice(0, emoteVisibleLimit);
+                emotesGrid.innerHTML = slice.map(buildEmoteCard).join('');
+
+                emotesGrid.querySelectorAll('.emote-card').forEach((card) => {
+                    card.addEventListener('click', () => {
+                        const eid = Number(card.dataset.emoteId);
+                        const item = filteredEmotes.find(([id]) => id === eid);
+                        if (!item) return;
+                        const [id, name, rare, tag] = item;
+                        const meta = EMOTE_RARE_META[rare] || EMOTE_RARE_META.GREEN;
+                        const fallbackSrc = buildWeaponFallback(name, meta.color);
+                        openItemModal({
+                            title: name,
+                            img: `https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/${id}.png`,
+                            fallback: fallbackSrc,
+                            accent: meta.color,
+                            badges: `<span class="evo-lvl-badge">${meta.label}</span>${tag ? `<span class="cat-pill">${escapeHtml(tag)}</span>` : ''}`,
+                            stats: `ID: ${id}`,
+                            desc: `رقصة فري فاير رسمية (${meta.label}) جاهزة للعرض والنسخ.`,
+                            copyValue: `${name} (ID: ${id})`,
+                            copyLabel: '📋 نسخ اسم وآيدي الرقصة'
+                        });
+                    });
+                });
+
+                const remaining = filteredEmotes.length - slice.length;
+                if (remaining > 0) {
+                    emotesLoadMore.innerHTML = `
+                        <button type="button" class="load-more-btn" id="emotes-more-btn">عرض المزيد</button>
+                        <button type="button" class="load-more-btn" id="emotes-all-btn">عرض الكل</button>
+                    `;
+                    document.getElementById('emotes-more-btn').addEventListener('click', () => {
+                        emoteVisibleLimit += 60;
+                        renderEmotes();
+                    });
+                    document.getElementById('emotes-all-btn').addEventListener('click', () => {
+                        emoteVisibleLimit = filteredEmotes.length;
+                        renderEmotes();
+                    });
+                } else {
+                    emotesLoadMore.innerHTML = '';
+                }
+            }
+
+            renderEmotes();
+            emoteSearchInput.addEventListener('input', () => {
+                emoteVisibleLimit = 60;
+                renderEmotes();
+            });
+            emoteTabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    emoteTabs.forEach((t) => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentEmoteRare = tab.dataset.rare;
+                    emoteVisibleLimit = 60;
+                    renderEmotes();
+                });
+            });
+
+            const toastEl = document.getElementById('ff-toast');
+            let toastTimer = null;
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('show');
+                }, 2000);
+            }
+
+            async function copyText(text) {
+                let copied = false;
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(text);
+                        copied = true;
+                    }
+                } catch {}
+                if (!copied) {
+                    const tmp = document.createElement('textarea');
+                    tmp.value = text;
+                    tmp.style.position = 'fixed';
+                    tmp.style.opacity = '0';
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    try {
+                        copied = document.execCommand('copy');
+                    } catch {}
+                    document.body.removeChild(tmp);
+                }
+                return copied;
+            }
+
+            const itemModal = document.getElementById('item-modal');
+            const modalCard = document.getElementById('modal-card');
+            const modalImg = document.getElementById('modal-img');
+            const modalBadges = document.getElementById('modal-badges');
+            const modalTitle = document.getElementById('modal-title');
+            const modalStats = document.getElementById('modal-stats');
+            const modalDesc = document.getElementById('modal-desc');
+            const modalCopyBtn = document.getElementById('modal-copy-btn');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            let modalCopyText = '';
+
+            function openItemModal({ title, img, fallback, accent, badges, stats, desc, copyValue, copyLabel }) {
+                modalCard.style.setProperty('--modal-accent', accent || '#ff9800');
+                modalImg.dataset.failed = '';
+                modalImg.onerror = () => {
+                    if (!modalImg.dataset.failed) {
+                        modalImg.dataset.failed = '1';
+                        modalImg.src = fallback;
+                    }
+                };
+                modalImg.src = img;
+                modalImg.alt = title;
+                modalBadges.innerHTML = badges;
+                modalTitle.textContent = title;
+                modalStats.textContent = stats || '';
+                modalStats.style.display = stats ? 'block' : 'none';
+                modalDesc.textContent = desc;
+                modalCopyText = copyValue;
+                modalCopyBtn.textContent = copyLabel || '📋 نسخ';
+                itemModal.classList.add('open');
+            }
+
+            function closeItemModal() {
+                itemModal.classList.remove('open');
+            }
+
+            modalCloseBtn.addEventListener('click', closeItemModal);
+            itemModal.addEventListener('click', (e) => {
+                if (e.target === itemModal) closeItemModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && itemModal.classList.contains('open')) closeItemModal();
+            });
+            modalCopyBtn.addEventListener('click', async () => {
+                if (!modalCopyText) return;
+                await copyText(modalCopyText);
+                showToast('✓ تم النسخ بنجاح!');
+            });
+
+            const copyBtn = document.getElementById('copy-id-btn');
+            const ffIdText = document.getElementById('ff-id-value').textContent.trim();
+            let copyResetTimer = null;
+            copyBtn.addEventListener('click', async () => {
+                await copyText(ffIdText);
+                copyBtn.classList.add('copied');
+                copyBtn.textContent = '✓ تم النسخ!';
+                showToast(`✓ تم نسخ الآيدي: ${ffIdText}`);
+                clearTimeout(copyResetTimer);
+                copyResetTimer = setTimeout(() => {
+                    copyBtn.classList.remove('copied');
+                    copyBtn.textContent = '📋 نسخ الآيدي';
+                }, 2000);
             });
 
             const likeBtn = document.getElementById('like-btn');
             likeBtn.addEventListener('click', () => {
                 likeBtn.textContent = 'شكرًا على اللايك! 🔥';
+                showToast('🔥 شكرًا على دعمك!');
                 setTimeout(() => {
                     likeBtn.textContent = 'ضعوا لايك 👍';
                 }, 1800);
@@ -982,6 +3281,79 @@
             ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) =>
                 document.addEventListener(evt, tryPlayMusic)
             );
+
+            // Free Fire click spark burst effect
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            function spawnSparks(x, y) {
+                if (reduceMotion) return;
+                for (let i = 0; i < 8; i++) {
+                    const spark = document.createElement('span');
+                    spark.className = 'ff-spark';
+                    const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4;
+                    const dist = 26 + Math.random() * 28;
+                    spark.style.left = `${x - 3}px`;
+                    spark.style.top = `${y - 3}px`;
+                    spark.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                    spark.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+                    document.body.appendChild(spark);
+                    setTimeout(() => spark.remove(), 540);
+                }
+            }
+
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('.ff-main-btn, .copy-id-btn, .like-text');
+                if (btn && e.clientX && e.clientY) {
+                    spawnSparks(e.clientX, e.clientY);
+                }
+            });
+
+            // Floating rising fire embers canvas
+            if (!reduceMotion) {
+                const canvas = document.getElementById('ff-embers');
+                const ctx = canvas.getContext('2d');
+                let embers = [];
+
+                function resizeEmbers() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+                resizeEmbers();
+                window.addEventListener('resize', resizeEmbers);
+
+                for (let i = 0; i < 36; i++) {
+                    embers.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: 1.2 + Math.random() * 2.6,
+                        vy: 0.45 + Math.random() * 1.1,
+                        vx: (Math.random() - 0.5) * 0.45,
+                        alpha: 0.35 + Math.random() * 0.55
+                    });
+                }
+
+                function animateEmbers() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    for (const p of embers) {
+                        p.y -= p.vy;
+                        p.x += p.vx + Math.sin(p.y * 0.02) * 0.25;
+                        if (p.y < -10) {
+                            p.y = canvas.height + 10;
+                            p.x = Math.random() * canvas.width;
+                        }
+                        if (p.x < 0) p.x = canvas.width;
+                        if (p.x > canvas.width) p.x = 0;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(255, 165, 0, ${p.alpha})`;
+                        ctx.shadowColor = '#ff6f00';
+                        ctx.shadowBlur = 10;
+                        ctx.fill();
+                    }
+                    requestAnimationFrame(animateEmbers);
+                }
+                animateEmbers();
+            }
         </script>
     </body>
 </html>
